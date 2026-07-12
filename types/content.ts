@@ -182,13 +182,15 @@ export interface ContactInfoView {
   city: string;
   phone: string;
   whatsapp: string;
-  email: string;
+  /** Optional on purpose: we never invent a business email — stays unset until a real one is supplied in Sanity. */
+  email?: string;
   instagramHandle?: string;
   instagramUrl?: string;
   address: string;
   googleMapsUrl?: string;
   mapLatitude?: number;
   mapLongitude?: number;
+  locationImage?: DisplayImage;
   scheduleNote?: string;
   isPlaceholder: boolean;
 }

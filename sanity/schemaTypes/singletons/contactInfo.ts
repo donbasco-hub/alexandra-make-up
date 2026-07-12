@@ -7,7 +7,7 @@ export const contactInfo = defineType({
   type: "document",
   icon: icons.pin,
   description:
-    "ATENȚIE: adresa, telefonul și emailul de mai jos sunt valori demonstrative (placeholder). Înlocuiește-le cu datele reale ale studioului înainte de lansare.",
+    "Telefonul și adresa au valorile reale ale studioului ca implicite. Emailul și Instagram-ul nu au fost inventate — completează-le cu datele reale înainte de lansare.",
   groups: [
     { name: "general", title: "General", default: true },
     { name: "location", title: "Locație" },
@@ -33,8 +33,8 @@ export const contactInfo = defineType({
       title: "Telefon",
       type: "string",
       group: "general",
-      description: "PLACEHOLDER — înlocuiește cu numărul real.",
-      initialValue: "+40 7XX XXX XXX",
+      description: "Format local, ex: 0771 673 761. Este convertit automat la formatul +40 pentru linkurile de tel: și WhatsApp.",
+      initialValue: "0771 673 761",
     }),
     defineField({
       name: "whatsapp",
@@ -42,45 +42,46 @@ export const contactInfo = defineType({
       type: "string",
       group: "general",
       description:
-        "Format internațional, fără spații, ex: 407xxxxxxxx. PLACEHOLDER — înlocuiește cu numărul real.",
-      initialValue: "407xxxxxxxx",
+        "Poate fi identic cu telefonul. Format local sau internațional — este normalizat automat.",
+      initialValue: "0771 673 761",
     }),
     defineField({
       name: "email",
       title: "Email",
       type: "string",
       group: "general",
-      description: "PLACEHOLDER — înlocuiește cu adresa reală.",
-      initialValue: "contact@alexandramakeup.ro",
+      description:
+        "Necompletat implicit — nu inventăm o adresă de email. Adaugă adresa reală când este disponibilă; până atunci nu va apărea pe site.",
     }),
     defineField({
       name: "instagramHandle",
       title: "Nume utilizator Instagram",
       type: "string",
       group: "general",
-      initialValue: "@alexandramakeup",
+      description: "Necompletat implicit — nu inventăm un cont Instagram. Adaugă-l când este disponibil.",
     }),
     defineField({
       name: "instagramUrl",
       title: "Link Instagram",
       type: "url",
       group: "general",
-      initialValue: "https://www.instagram.com/alexandramakeup",
+      description: "Necompletat implicit — linkul Instagram nu va apărea pe site până nu este introdus aici.",
     }),
     defineField({
       name: "address",
       title: "Adresă completă",
       type: "string",
       group: "location",
-      description: "PLACEHOLDER — de completat cu adresa exactă a studioului.",
-      initialValue: "Râmnicu Vâlcea (adresă de completat)",
+      description: "Adresa reală a studioului.",
+      initialValue: "Regina Maria nr. 7, Spațiu Comercial, Râmnicu Vâlcea, Vâlcea",
     }),
     defineField({
       name: "googleMapsUrl",
       title: "Link Google Maps",
       type: "url",
       group: "location",
-      description: "Link către locația studioului pe Google Maps.",
+      description:
+        "Link către locația studioului pe Google Maps. Dacă este gol, se generează automat un link de căutare pornind de la adresă.",
     }),
     defineField({
       name: "mapLatitude",
@@ -93,6 +94,13 @@ export const contactInfo = defineType({
       title: "Longitudine",
       type: "number",
       group: "location",
+    }),
+    defineField({
+      name: "locationImage",
+      title: "Fotografie locație / studio",
+      type: "figure",
+      group: "location",
+      description: "Folosită ca fundal în secțiunea de locație de pe homepage și ca imagine de rezervă dacă harta nu se poate încărca.",
     }),
     defineField({
       name: "scheduleNote",

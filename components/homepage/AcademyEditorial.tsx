@@ -38,12 +38,15 @@ export function AcademyEditorial({ title, courses }: { title: string; courses: C
                 <li>
                   <Link
                     href={`/cursuri/${course.slug}`}
-                    className="group border-ink-soft flex items-baseline justify-between gap-4 border-t py-5 first:border-t-0"
+                    className="group border-ink-soft flex items-baseline gap-4 border-t py-5 first:border-t-0"
                   >
+                    <span className="text-rose-light/70 shrink-0 font-serif text-sm tabular-nums">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
                     <span className="text-bone group-hover:text-rose-light font-serif text-lg transition-colors sm:text-xl">
                       {course.title}
                     </span>
-                    <span className="text-bone-dim shrink-0 text-sm">
+                    <span className="text-bone-dim ml-auto shrink-0 text-sm">
                       {formatPrice(course.price, course.currency)}
                     </span>
                   </Link>

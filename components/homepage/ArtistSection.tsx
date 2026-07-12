@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Reveal } from "@/components/motion/Reveal";
+import { SignatureMark } from "@/components/ui/SignatureMark";
 import type { AboutPageView } from "@/types/content";
 
 export function ArtistSection({ about }: { about: AboutPageView }) {
@@ -30,6 +31,9 @@ export function ArtistSection({ about }: { about: AboutPageView }) {
             <p className="text-display-3 text-espresso max-w-lg text-balance italic">
               {about.intro}
             </p>
+          </Reveal>
+          <Reveal delay={0.14}>
+            <SignatureMark className="text-champagne-dark mt-6" />
           </Reveal>
           <Reveal delay={0.18}>
             <ArrowLink href="/despre" className="mt-9">

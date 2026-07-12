@@ -56,6 +56,9 @@ export function PortfolioEditorial({
                   sizes="(min-width: 768px) 55vw, 100vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
+                <span className="eyebrow-label bg-ink/50 text-bone absolute top-4 left-4 px-2 py-1 text-[0.6rem] tabular-nums">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 <div className="from-ink/70 absolute inset-x-0 bottom-0 bg-gradient-to-t to-transparent p-5 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
                   <p className="text-bone text-sm">{item.title}</p>
                 </div>

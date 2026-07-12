@@ -39,11 +39,13 @@ export function Footer({
                 WhatsApp
               </a>
             </li>
-            <li>
-              <a href={`mailto:${contact.email}`} className="hover:text-espresso">
-                {contact.email}
-              </a>
-            </li>
+            {contact.email ? (
+              <li>
+                <a href={`mailto:${contact.email}`} className="hover:text-espresso">
+                  {contact.email}
+                </a>
+              </li>
+            ) : null}
             {contact.instagramUrl ? (
               <li>
                 <a

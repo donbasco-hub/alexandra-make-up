@@ -1,16 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
-  <defs>
-    <radialGradient id="glow" cx="78%" cy="18%" r="65%">
-      <stop offset="0%" stop-color="#B1583E" stop-opacity="0.35"/>
-      <stop offset="45%" stop-color="#2B2119" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#17110D" stop-opacity="1"/>
-    </radialGradient>
-    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#20170F"/>
-      <stop offset="100%" stop-color="#120D09"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="1500" fill="url(#base)"/>
-  <rect width="1200" height="1500" fill="url(#glow)"/>
-  <text x="32" y="1472" font-family="Arial, sans-serif" font-size="15" letter-spacing="2" fill="#F3ECE2" opacity="0.55">PLACEHOLDER — FOTOGRAFIE HERO — PORTRET EDITORIAL VERTICAL</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2000" viewBox="0 0 1600 2000">
+  
+    <rect width="1600" height="2000" fill="#1f160f"/>
+    <path d="M0,0 L1600,0 L1600,800 L0,1480 Z" fill="#4a2c1f" opacity="0.92"/>
+    <circle cx="288" cy="1720" r="384" fill="#cf8266" opacity="0.4"/>
+  
+  <g fill="#e8c9b3" opacity="0.4"><circle cx="1040" cy="1809" r="1.4" /><circle cx="167" cy="456" r="2.3" /><circle cx="312" cy="655" r="2.3" /><circle cx="542" cy="1238" r="2.4" /><circle cx="1524" cy="1038" r="1.4" /><circle cx="725" cy="889" r="2.0" /><circle cx="411" cy="1625" r="1.1" /><circle cx="1249" cy="78" r="1.5" /><circle cx="705" cy="1082" r="2.0" /><circle cx="1047" cy="1470" r="1.6" /><circle cx="1340" cy="76" r="1.0" /><circle cx="652" cy="1733" r="1.1" /><circle cx="1249" cy="1274" r="2.4" /><circle cx="598" cy="1533" r="2.3" /><circle cx="965" cy="1342" r="1.4" /><circle cx="1418" cy="1536" r="2.4" /><circle cx="1022" cy="948" r="2.2" /><circle cx="445" cy="410" r="1.8" /><circle cx="354" cy="757" r="1.8" /><circle cx="1414" cy="821" r="1.2" /><circle cx="1092" cy="1436" r="2.6" /><circle cx="56" cy="1435" r="1.2" /><circle cx="571" cy="1652" r="1.5" /><circle cx="105" cy="920" r="2.4" /><circle cx="925" cy="72" r="1.0" /><circle cx="496" cy="1942" r="1.8" /><circle cx="1086" cy="1363" r="1.7" /><circle cx="160" cy="1168" r="1.7" /><circle cx="1587" cy="190" r="2.4" /><circle cx="1232" cy="1264" r="1.1" /><circle cx="1363" cy="1222" r="1.9" /><circle cx="1045" cy="897" r="2.2" /><circle cx="946" cy="1123" r="2.6" /><circle cx="132" cy="734" r="2.1" /><circle cx="869" cy="562" r="1.4" /><circle cx="626" cy="1441" r="1.4" /><circle cx="67" cy="204" r="2.6" /><circle cx="1461" cy="1685" r="2.4" /><circle cx="672" cy="717" r="1.5" /><circle cx="1570" cy="133" r="2.3" /><circle cx="18" cy="767" r="2.0" /><circle cx="1486" cy="1451" r="1.5" /><circle cx="238" cy="1020" r="1.4" /><circle cx="143" cy="307" r="2.5" /><circle cx="266" cy="144" r="2.0" /><circle cx="1274" cy="1366" r="2.3" /></g>
+  <svg x="384.0" y="320.0" width="896.0" height="1120.0" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><path d="M35 20 C48 15 65 17 73 29 C79 37 76 44 82 48 C86 51 86 55 80 57 C76 59 74 62 76 66 C77 69 74 72 68 73 C63 74 60 77 61 81 C62 85 58 89 52 90 C44 91 27 89 20 78 C13 67 15 51 20 41 C22 35 20 26 35 20 Z" fill="#e8c9b3" fill-opacity="0.88" /></svg>
+  <rect x="14" y="14" width="1572" height="1972" fill="none" stroke="#e8c9b3" stroke-opacity="0.3" stroke-width="1.5"/>
+  <text x="32" y="1970" font-family="ui-sans-serif, system-ui" font-size="22" letter-spacing="3" fill="#e8c9b3" opacity="0.85">ALEXANDRA MAKE UP</text>
 </svg>

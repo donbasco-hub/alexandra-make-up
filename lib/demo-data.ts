@@ -56,18 +56,22 @@ export const demoFooter: FooterView = {
   copyrightText: "© Alexandra Make Up. Toate drepturile rezervate.",
 };
 
+const STUDIO_ADDRESS = "Regina Maria nr. 7, Spațiu Comercial, Râmnicu Vâlcea, Vâlcea";
+
 export const demoContactInfo: ContactInfoView = {
   businessName: "Alexandra Make Up Studio",
   city: "Râmnicu Vâlcea",
-  phone: "+40 7XX XXX XXX",
-  whatsapp: "407xxxxxxxx",
-  email: "contact@alexandramakeup.ro",
-  instagramHandle: "@alexandramakeup",
-  instagramUrl: "https://www.instagram.com/alexandramakeup",
-  address: "Râmnicu Vâlcea (adresă de completat)",
-  googleMapsUrl: "https://maps.google.com/?q=R%C3%A2mnicu+V%C3%A2lcea",
+  phone: "0771 673 761",
+  whatsapp: "0771 673 761",
+  // Email și Instagram nu sunt inventate — rămân necompletate până la introducerea datelor reale în Sanity.
+  email: undefined,
+  instagramHandle: undefined,
+  instagramUrl: undefined,
+  address: STUDIO_ADDRESS,
+  googleMapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(STUDIO_ADDRESS)}`,
+  locationImage: img("studio-1.svg", "Interior studio Alexandra Make Up"),
   scheduleNote: "Doar pe bază de programare",
-  isPlaceholder: true,
+  isPlaceholder: false,
 };
 
 export const demoSeoDefaults: SeoDefaultsView = {

@@ -1,16 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
-  <defs>
-    <radialGradient id="glow" cx="78%" cy="18%" r="65%">
-      <stop offset="0%" stop-color="#B1583E" stop-opacity="0.35"/>
-      <stop offset="45%" stop-color="#2B2119" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#17110D" stop-opacity="1"/>
-    </radialGradient>
-    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#20170F"/>
-      <stop offset="100%" stop-color="#120D09"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="900" fill="url(#base)"/>
-  <rect width="1200" height="900" fill="url(#glow)"/>
-  <text x="32" y="872" font-family="Arial, sans-serif" font-size="15" letter-spacing="2" fill="#F3ECE2" opacity="0.55">PLACEHOLDER — CURS DE AUTOMACHIAJ — FOTOGRAFIE DE ÎNLOCUIT</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 1000 1250">
+  
+    <rect width="1000" height="1250" fill="#231a15"/>
+    <path d="M1000,0 L1000,1250 L400,1250 L660,0 Z" fill="#382a1f" opacity="0.92"/>
+    <circle cx="840" cy="200" r="240" fill="#c6ad8f" opacity="0.4"/>
+  
+  <g fill="#d8c4bd" opacity="0.4"><circle cx="447" cy="778" r="1.3" /><circle cx="405" cy="191" r="0.9" /><circle cx="776" cy="713" r="2.5" /><circle cx="979" cy="363" r="1.2" /><circle cx="429" cy="914" r="1.4" /><circle cx="544" cy="385" r="2.2" /><circle cx="740" cy="547" r="2.4" /><circle cx="433" cy="672" r="1.0" /><circle cx="41" cy="31" r="2.3" /><circle cx="979" cy="393" r="1.8" /><circle cx="666" cy="1030" r="1.8" /><circle cx="517" cy="1213" r="1.5" /><circle cx="948" cy="212" r="1.5" /><circle cx="378" cy="1049" r="2.7" /><circle cx="222" cy="494" r="2.0" /><circle cx="897" cy="318" r="2.2" /><circle cx="819" cy="1042" r="2.1" /><circle cx="406" cy="687" r="2.5" /><circle cx="74" cy="1023" r="2.4" /><circle cx="240" cy="72" r="2.4" /><circle cx="319" cy="854" r="1.6" /><circle cx="730" cy="140" r="2.5" /><circle cx="889" cy="951" r="2.2" /><circle cx="212" cy="57" r="1.5" /><circle cx="116" cy="480" r="1.2" /><circle cx="18" cy="240" r="2.0" /><circle cx="334" cy="1109" r="1.0" /><circle cx="481" cy="1107" r="2.6" /><circle cx="876" cy="754" r="2.2" /><circle cx="935" cy="573" r="2.2" /><circle cx="75" cy="1083" r="1.7" /><circle cx="713" cy="305" r="1.4" /><circle cx="265" cy="10" r="2.1" /><circle cx="148" cy="720" r="2.6" /><circle cx="779" cy="454" r="2.0" /><circle cx="574" cy="984" r="1.0" /><circle cx="951" cy="331" r="2.1" /><circle cx="324" cy="265" r="2.5" /><circle cx="113" cy="57" r="1.2" /><circle cx="732" cy="229" r="2.4" /><circle cx="599" cy="50" r="1.6" /><circle cx="130" cy="42" r="1.3" /><circle cx="743" cy="725" r="2.3" /><circle cx="853" cy="121" r="1.6" /><circle cx="877" cy="0" r="1.9" /><circle cx="233" cy="883" r="2.1" /></g>
+  <svg x="240.0" y="200.0" width="560.0" height="700.0" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><path d="M35 20 C48 15 65 17 73 29 C79 37 76 44 82 48 C86 51 86 55 80 57 C76 59 74 62 76 66 C77 69 74 72 68 73 C63 74 60 77 61 81 C62 85 58 89 52 90 C44 91 27 89 20 78 C13 67 15 51 20 41 C22 35 20 26 35 20 Z" fill="#d8c4bd" fill-opacity="0.6" /></svg>
+  <rect x="14" y="14" width="972" height="1222" fill="none" stroke="#d8c4bd" stroke-opacity="0.3" stroke-width="1.5"/>
+  
 </svg>

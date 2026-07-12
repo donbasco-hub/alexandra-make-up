@@ -3,11 +3,12 @@ import type { Metadata } from "next";
 import { HeroCinematic } from "@/components/homepage/HeroCinematic";
 import { Manifesto } from "@/components/homepage/Manifesto";
 import { EditorialSplit } from "@/components/homepage/EditorialSplit";
+import { BeforeAfterEditorial } from "@/components/homepage/BeforeAfterEditorial";
 import { AcademyEditorial } from "@/components/homepage/AcademyEditorial";
 import { PortfolioEditorial } from "@/components/homepage/PortfolioEditorial";
 import { ArtistSection } from "@/components/homepage/ArtistSection";
 import { CtaStatement } from "@/components/homepage/CtaStatement";
-import { ContactMinimal } from "@/components/homepage/ContactMinimal";
+import { LocationEditorial } from "@/components/homepage/LocationEditorial";
 import { getHomepage } from "@/lib/queries/homepage";
 import { getServices } from "@/lib/queries/services";
 import { getCourses } from "@/lib/queries/courses";
@@ -75,11 +76,12 @@ export default async function HomePage() {
         />
       ) : null}
 
+      <BeforeAfterEditorial homepage={homepage} />
       <AcademyEditorial title={homepage.coursesTitle} courses={courses.slice(0, 3)} />
       <PortfolioEditorial title={homepage.galleryTitle} items={portfolioItems} />
       <ArtistSection about={about} />
       <CtaStatement homepage={homepage} />
-      <ContactMinimal contact={contact} />
+      <LocationEditorial contact={contact} />
     </div>
   );
 }

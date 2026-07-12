@@ -202,13 +202,14 @@ export interface ContactInfo {
   city: string;
   phone: string;
   whatsapp: string;
-  email: string;
+  email?: string;
   instagramHandle?: string;
   instagramUrl?: string;
   address: string;
   googleMapsUrl?: string;
   mapLatitude?: number;
   mapLongitude?: number;
+  locationImage?: Figure;
   scheduleNote?: string;
 }
 

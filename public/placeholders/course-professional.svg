@@ -1,16 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
-  <defs>
-    <radialGradient id="glow" cx="78%" cy="18%" r="65%">
-      <stop offset="0%" stop-color="#B1583E" stop-opacity="0.35"/>
-      <stop offset="45%" stop-color="#2B2119" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#17110D" stop-opacity="1"/>
-    </radialGradient>
-    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#20170F"/>
-      <stop offset="100%" stop-color="#120D09"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="900" fill="url(#base)"/>
-  <rect width="1200" height="900" fill="url(#glow)"/>
-  <text x="32" y="872" font-family="Arial, sans-serif" font-size="15" letter-spacing="2" fill="#F3ECE2" opacity="0.55">PLACEHOLDER — CURS PROFESIONAL DE BAZĂ — DE ÎNLOCUIT</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 1000 1250">
+  
+    <rect width="1000" height="1250" fill="#1f160f"/>
+    <path d="M0,0 L1000,0 L1000,500 L0,925 Z" fill="#4a2c1f" opacity="0.92"/>
+    <circle cx="180" cy="1075" r="240" fill="#cf8266" opacity="0.4"/>
+  
+  <g fill="#e8c9b3" opacity="0.4"><circle cx="527" cy="368" r="2.3" /><circle cx="835" cy="57" r="1.2" /><circle cx="834" cy="368" r="1.8" /><circle cx="943" cy="572" r="1.2" /><circle cx="577" cy="1190" r="2.2" /><circle cx="153" cy="243" r="1.7" /><circle cx="88" cy="751" r="2.3" /><circle cx="798" cy="735" r="1.3" /><circle cx="701" cy="716" r="1.1" /><circle cx="212" cy="1215" r="2.5" /><circle cx="749" cy="253" r="2.6" /><circle cx="727" cy="851" r="2.3" /><circle cx="565" cy="1029" r="2.2" /><circle cx="678" cy="58" r="1.3" /><circle cx="484" cy="960" r="2.1" /><circle cx="398" cy="504" r="1.8" /><circle cx="837" cy="462" r="1.2" /><circle cx="219" cy="105" r="1.0" /><circle cx="959" cy="1203" r="1.9" /><circle cx="475" cy="528" r="1.1" /><circle cx="183" cy="1099" r="1.1" /><circle cx="500" cy="939" r="1.0" /><circle cx="842" cy="567" r="1.4" /><circle cx="627" cy="505" r="1.3" /><circle cx="270" cy="24" r="1.4" /><circle cx="189" cy="893" r="2.5" /><circle cx="799" cy="1135" r="1.8" /><circle cx="519" cy="20" r="1.8" /><circle cx="764" cy="568" r="1.4" /><circle cx="951" cy="801" r="1.4" /><circle cx="497" cy="1239" r="2.6" /><circle cx="819" cy="1154" r="2.1" /><circle cx="332" cy="1066" r="2.4" /><circle cx="455" cy="246" r="2.5" /><circle cx="603" cy="464" r="1.3" /><circle cx="193" cy="993" r="1.5" /><circle cx="641" cy="1101" r="1.8" /><circle cx="366" cy="61" r="1.4" /><circle cx="782" cy="893" r="1.0" /><circle cx="307" cy="368" r="1.2" /><circle cx="358" cy="257" r="1.1" /><circle cx="351" cy="1080" r="1.3" /><circle cx="702" cy="859" r="0.9" /><circle cx="829" cy="114" r="2.4" /><circle cx="148" cy="616" r="1.2" /><circle cx="76" cy="386" r="1.6" /></g>
+  <svg x="80.0" y="275.0" width="840.0" height="625.0" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid meet">
+    <ellipse cx="50" cy="30" rx="34" ry="26" fill="none" stroke="#e8c9b3" stroke-width="1.4" opacity="0.7" />
+    <rect x="8" y="50" width="92" height="2.4" fill="#e8c9b3" opacity="0.6" />
+    <circle cx="14" cy="52" r="2.4" fill="#cf8266" opacity="0.9" /><circle cx="30" cy="52" r="2.4" fill="#cf8266" opacity="0.9" /><circle cx="46" cy="52" r="2.4" fill="#cf8266" opacity="0.9" /><circle cx="62" cy="52" r="2.4" fill="#cf8266" opacity="0.9" /><circle cx="78" cy="52" r="2.4" fill="#cf8266" opacity="0.9" /><circle cx="94" cy="52" r="2.4" fill="#cf8266" opacity="0.9" />
+  </svg>
+  <rect x="14" y="14" width="972" height="1222" fill="none" stroke="#e8c9b3" stroke-opacity="0.3" stroke-width="1.5"/>
+  
 </svg>
