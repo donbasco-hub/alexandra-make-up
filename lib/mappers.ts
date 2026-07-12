@@ -1,0 +1,229 @@
+import { toDisplayImage, toDisplayImageFromRaw } from "@/lib/images";
+import type {
+  AboutPage,
+  Course,
+  Faq,
+  Footer,
+  Homepage,
+  LegalPage,
+  Navigation,
+  PortfolioItem,
+  Seo,
+  Service,
+  SeoDefaults,
+  SiteSettings,
+  Testimonial,
+} from "@/types/sanity";
+import type {
+  AboutPageView,
+  CourseView,
+  FaqView,
+  FooterView,
+  HomepageView,
+  LegalPageView,
+  NavigationView,
+  PortfolioItemView,
+  SeoDefaultsView,
+  SeoView,
+  ServiceView,
+  SiteSettingsView,
+  TestimonialView,
+} from "@/types/content";
+
+export function mapSeo(seo: Seo | undefined): SeoView | undefined {
+  if (!seo) return undefined;
+  return {
+    title: seo.seoTitle,
+    description: seo.metaDescription,
+    ogImage: seo.ogImage?.asset?._ref
+      ? toDisplayImageFromRaw(seo.ogImage, "Imagine social media").src
+      : undefined,
+    noIndex: seo.noIndex,
+  };
+}
+
+export function mapService(s: Service): ServiceView {
+  return {
+    id: s._id,
+    name: s.name,
+    slug: s.slug,
+    shortDescription: s.shortDescription,
+    longDescription: s.longDescription,
+    benefits: s.benefits ?? [],
+    included: s.included ?? [],
+    recommendations: s.recommendations ?? [],
+    price: s.price,
+    currency: s.currency ?? "lei",
+    pricePrefix: s.pricePrefix,
+    duration: s.duration,
+    featured: Boolean(s.featured),
+    mainImage: toDisplayImage(s.mainImage),
+    gallery: (s.gallery ?? []).map(toDisplayImage),
+    seo: mapSeo(s.seo),
+  };
+}
+
+export function mapTestimonial(t: Testimonial): TestimonialView {
+  return {
+    id: t._id,
+    clientName: t.clientName,
+    quote: t.quote,
+    rating: t.rating ?? 5,
+    context: t.context,
+    photo: t.photo ? toDisplayImage(t.photo) : undefined,
+    isDemoContent: Boolean(t.isDemoContent),
+  };
+}
+
+export function mapCourse(c: Course): CourseView {
+  return {
+    id: c._id,
+    title: c.title,
+    slug: c.slug,
+    subtitle: c.subtitle,
+    shortDescription: c.shortDescription,
+    fullDescription: c.fullDescription,
+    benefits: c.benefits ?? [],
+    included: c.included ?? [],
+    kitItems: c.kitItems ?? [],
+    requirements: c.requirements ?? [],
+    curriculum: c.curriculum ?? [],
+    price: c.price,
+    promoPrice: c.promoPrice,
+    currency: c.currency ?? "lei",
+    duration: c.duration,
+    format: c.format,
+    level: c.level,
+    totalSeats: c.totalSeats,
+    availableSeats: c.availableSeats,
+    nextStartDate: c.nextStartDate,
+    status: c.status,
+    ctaLabel: c.ctaLabel ?? "Solicită înscrierea",
+    featured: Boolean(c.featured),
+    testimonial: c.testimonial ? mapTestimonial(c.testimonial) : undefined,
+    mainImage: toDisplayImage(c.mainImage),
+    gallery: (c.gallery ?? []).map(toDisplayImage),
+    seo: mapSeo(c.seo),
+  };
+}
+
+export function mapPortfolioItem(p: PortfolioItem): PortfolioItemView {
+  return {
+    id: p._id,
+    title: p.title,
+    slug: p.slug,
+    category: p.category?.title ?? "",
+    categorySlug: p.category?.slug ?? "",
+    makeupType: p.makeupType,
+    description: p.description,
+    photographer: p.photographer,
+    model: p.model,
+    date: p.date,
+    featured: Boolean(p.featured),
+    mainImage: toDisplayImage(p.mainImage),
+    additionalImages: (p.additionalImages ?? []).map(toDisplayImage),
+  };
+}
+
+export function mapFaq(f: Faq): FaqView {
+  return { id: f._id, question: f.question, answer: f.answer, category: f.category };
+}
+
+export function mapLegalPage(l: LegalPage): LegalPageView {
+  return {
+    id: l._id,
+    title: l.title,
+    slug: l.slug,
+    lastUpdated: l.lastUpdated,
+    isModelContent: Boolean(l.isModelContent),
+    body: l.body ?? [],
+  };
+}
+
+export function mapHomepage(h: Homepage): HomepageView {
+  return {
+    heroTitle: h.heroTitle,
+    heroSubtitle: h.heroSubtitle,
+    heroImage: h.heroImage ? toDisplayImage(h.heroImage) : undefined,
+    heroVideoUrl: h.heroVideo?.asset?.url,
+    heroPrimaryCta: h.heroPrimaryCta ?? { label: "Programează un machiaj", href: "/programare" },
+    heroSecondaryCta: h.heroSecondaryCta ?? { label: "Descoperă cursurile", href: "/cursuri" },
+    introTitle: h.introTitle,
+    introText: h.introText,
+    introImage: h.introImage ? toDisplayImage(h.introImage) : undefined,
+    servicesTitle: h.servicesTitle ?? "Servicii de machiaj",
+    servicesIntro: h.servicesIntro,
+    editorialTitle: h.editorialTitle ?? "Experiența din studio",
+    editorialText: h.editorialText,
+    editorialImage: h.editorialImage ? toDisplayImage(h.editorialImage) : undefined,
+    coursesTitle: h.coursesTitle ?? "Cursuri de make-up",
+    coursesIntro: h.coursesIntro,
+    galleryTitle: h.galleryTitle ?? "Din portofoliu",
+    processTitle: h.processTitle ?? "Cum decurge o programare",
+    processSteps: h.processSteps ?? [],
+    instagramTitle: h.instagramTitle ?? "Urmărește-mă pe Instagram",
+    finalCtaTitle: h.finalCtaTitle ?? "Hai să pregătim machiajul perfect pentru tine.",
+    finalCtaText: h.finalCtaText,
+    beforeAfterTitle: h.beforeAfterTitle ?? "Înainte și după",
+    beforeAfterIntro: h.beforeAfterIntro,
+    beforeAfterPairs: (h.beforeAfterPairs ?? []).map((pair) => ({
+      label: pair.label,
+      before: toDisplayImage(pair.before),
+      after: toDisplayImage(pair.after),
+    })),
+    seo: mapSeo(h.seo),
+  };
+}
+
+export function mapAboutPage(a: AboutPage): AboutPageView {
+  return {
+    pageTitle: a.pageTitle ?? "Despre Alexandra",
+    intro: a.intro,
+    story: a.story,
+    values: a.values ?? [],
+    studioDescription: a.studioDescription,
+    portrait: a.portrait ? toDisplayImage(a.portrait) : undefined,
+    studioGallery: (a.studioGallery ?? []).map(toDisplayImage),
+    seo: mapSeo(a.seo),
+  };
+}
+
+export function mapSiteSettings(s: SiteSettings): SiteSettingsView {
+  return {
+    wordmark: s.wordmark || "Alexandra Make Up",
+    tagline: s.tagline,
+    logo: s.logo ? toDisplayImageFromRaw(s.logo, s.wordmark || "Alexandra Make Up") : undefined,
+    defaultOgImage: s.defaultOgImage
+      ? toDisplayImageFromRaw(s.defaultOgImage, "Alexandra Make Up").src
+      : undefined,
+    showWhatsappButton: s.showWhatsappButton ?? true,
+    showCookieBanner: s.showCookieBanner ?? true,
+    analyticsEnabled: s.analyticsEnabled ?? true,
+  };
+}
+
+export function mapNavigation(n: Navigation): NavigationView {
+  return {
+    links: n.links ?? [],
+    primaryCtaLabel: n.primaryCtaLabel ?? "Programează-te",
+  };
+}
+
+export function mapFooter(f: Footer): FooterView {
+  return {
+    footerText: f.footerText,
+    links: f.links ?? [],
+    copyrightText: f.copyrightText ?? "© Alexandra Make Up. Toate drepturile rezervate.",
+  };
+}
+
+export function mapSeoDefaults(s: SeoDefaults): SeoDefaultsView {
+  return {
+    titleTemplate: s.titleTemplate ?? "%s | Alexandra Make Up",
+    defaultTitle: s.defaultTitle,
+    defaultDescription: s.defaultDescription,
+    keywords: s.keywords ?? [],
+    twitterHandle: s.twitterHandle,
+    googleSiteVerification: s.googleSiteVerification,
+  };
+}
