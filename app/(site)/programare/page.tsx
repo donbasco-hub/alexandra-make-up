@@ -4,11 +4,15 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { BookingForm } from "@/components/forms/BookingForm";
 import { CourseInterestForm } from "@/components/forms/CourseInterestForm";
+import { BookingProcess } from "@/components/sections/BookingProcess";
+import { FaqSection } from "@/components/sections/FaqSection";
 import { JsonLdScript } from "@/components/seo/JsonLdScript";
 import { getServices } from "@/lib/queries/services";
 import { getCourses } from "@/lib/queries/courses";
+import { getHomepage } from "@/lib/queries/homepage";
+import { getFaqs } from "@/lib/queries/faq";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
+import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo/jsonld";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
@@ -25,7 +29,12 @@ interface PageProps {
 
 export default async function ProgramarePage({ searchParams }: PageProps) {
   const { serviciu, curs } = await searchParams;
-  const [services, courses] = await Promise.all([getServices(), getCourses()]);
+  const [services, courses, homepage, faqs] = await Promise.all([
+    getServices(),
+    getCourses(),
+    getHomepage(),
+    getFaqs(),
+  ]);
 
   return (
     <>
@@ -35,6 +44,7 @@ export default async function ProgramarePage({ searchParams }: PageProps) {
           { name: "Programare", path: "/programare" },
         ])}
       />
+      <JsonLdScript data={faqJsonLd(faqs)} />
 
       <section id="serviciu" className="scroll-mt-24 py-16 md:py-24">
         <Container className="max-w-2xl">
@@ -61,6 +71,9 @@ export default async function ProgramarePage({ searchParams }: PageProps) {
           </div>
         </Container>
       </section>
+
+      <BookingProcess homepage={homepage} />
+      <FaqSection faqs={faqs} />
     </>
   );
 }

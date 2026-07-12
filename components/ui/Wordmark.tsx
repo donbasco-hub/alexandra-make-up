@@ -8,11 +8,13 @@ export function Wordmark({
   tagline,
   logo,
   className,
+  light = false,
 }: {
   wordmark: string;
   tagline?: string;
   logo?: DisplayImage;
   className?: string;
+  light?: boolean;
 }) {
   return (
     <Link href="/" className={className} aria-label={`${wordmark} — pagina principală`}>
@@ -27,11 +29,15 @@ export function Wordmark({
         />
       ) : (
         <span className="flex flex-col leading-none">
-          <span className="text-espresso font-serif text-xl tracking-wide sm:text-2xl">
+          <span
+            className={`font-serif text-xl tracking-wide sm:text-2xl ${light ? "text-bone" : "text-espresso"}`}
+          >
             {wordmark}
           </span>
           {tagline ? (
-            <span className="text-taupe-dark mt-1 text-[0.65rem] tracking-[0.15em] uppercase">
+            <span
+              className={`mt-1 text-[0.65rem] tracking-[0.15em] uppercase ${light ? "text-bone-dim" : "text-taupe-dark"}`}
+            >
               {tagline}
             </span>
           ) : null}
