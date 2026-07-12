@@ -13,13 +13,24 @@
   --color-nude: #d8c4bd;
   --color-nude-soft: #e7dad5;
 
+  /* Cinematic editorial palette — used by the homepage "film" sections only.
+     No black+gold: ink is a warm near-black, rose is the single accent. */
+  --color-ink: #17110d;
+  --color-ink-soft: #2b2119;
+  --color-rose: #b1583e;
+  --color-rose-light: #cf8266;
+  --color-bone: #f3ece2;
+  --color-bone-dim: #f3ece2b3;
+
   --font-serif: var(--font-serif);
+  --font-display: var(--font-display);
   --font-sans: var(--font-sans);
 
   --container-max: 84rem;
 
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-fade-in: fade-in 0.8s ease-out both;
+  --animate-reveal-scale: reveal-scale 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 
   @keyframes fade-up {
     from {
@@ -38,6 +49,17 @@
     }
     to {
       opacity: 1;
+    }
+  }
+
+  @keyframes reveal-scale {
+    from {
+      opacity: 0;
+      transform: scale(1.06);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
     }
   }
 }
@@ -119,6 +141,55 @@
     .container-editorial {
       padding-inline: 2.5rem;
     }
+  }
+
+  /* Cinematic display type — homepage "film" sections only.
+     Optical sizing is pinned (not `auto`) at a moderate value: Fraunces'
+     auto-max "display" cut at very large sizes draws some letters (H, ea)
+     in a way that reads ambiguously at a glance, which is unacceptable for
+     a primary headline. A fixed, moderate opsz keeps the elegant serif
+     character without sacrificing legibility. */
+  .text-display-1 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 5.5vw + 1.5rem, 8.5rem);
+    line-height: 0.94;
+    letter-spacing: -0.01em;
+    font-weight: 380;
+    font-optical-sizing: none;
+    font-variation-settings: "opsz" 40;
+  }
+
+  .text-display-2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 3.5vw + 1.25rem, 5rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    font-weight: 380;
+    font-optical-sizing: none;
+    font-variation-settings: "opsz" 40;
+  }
+
+  .text-display-3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 2vw + 1rem, 3rem);
+    line-height: 1.05;
+    font-weight: 380;
+    font-optical-sizing: none;
+    font-variation-settings: "opsz" 30;
+  }
+
+  .eyebrow-label {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .full-bleed {
+    width: 100vw;
+    margin-left: 50%;
+    transform: translateX(-50%);
   }
 }
 

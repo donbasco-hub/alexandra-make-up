@@ -1,12 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="750" viewBox="0 0 1000 750">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#F7F3EE"/>
-      <stop offset="100%" stop-color="#E7DAD5"/>
+    <radialGradient id="glow" cx="78%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#B1583E" stop-opacity="0.35"/>
+      <stop offset="45%" stop-color="#2B2119" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#17110D" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#20170F"/>
+      <stop offset="100%" stop-color="#120D09"/>
     </linearGradient>
   </defs>
-  <rect width="1000" height="750" fill="url(#g)"/>
-  <rect x="24" y="24" width="952" height="702" fill="none" stroke="#B7A89A" stroke-width="1.5"/>
-  <text x="50%" y="46%" text-anchor="middle" font-family="Georgia, serif" font-size="38" fill="#211C19" letter-spacing="1">Curs profesional de bază</text>
-  <text x="50%" y="54%" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#8F8073" letter-spacing="0.5">fotografie de înlocuit</text>
+  <rect width="1200" height="900" fill="url(#base)"/>
+  <rect width="1200" height="900" fill="url(#glow)"/>
+  <text x="32" y="872" font-family="Arial, sans-serif" font-size="15" letter-spacing="2" fill="#F3ECE2" opacity="0.55">PLACEHOLDER — CURS PROFESIONAL DE BAZĂ — DE ÎNLOCUIT</text>
 </svg>
