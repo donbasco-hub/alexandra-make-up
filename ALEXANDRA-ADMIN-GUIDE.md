@@ -4,6 +4,46 @@ Acest ghid este scris pentru tine, Alexandra, fără presupunerea că știi să 
 nevoie de GitHub, nu ai nevoie de Vercel, nu ai nevoie de niciun cod. Tot ce faci se întâmplă
 într-un singur loc: **panoul de administrare** al site-ului (Sanity Studio).
 
+## Prima configurare a panoului
+
+Această secțiune se citește **o singură dată**, înainte ca panoul să fie gata de folosit zilnic.
+De obicei, pașii tehnici de mai jos sunt făcuți de persoana care îți administrează site-ul
+(dezvoltatorul), nu de tine — dar e util să știi ce se întâmplă „în spate”, ca să înțelegi ce
+înseamnă fiecare valoare pe care ți-o vor cere sau ți-o vor da.
+
+**Ce se întâmplă la prima configurare, pe scurt:**
+
+1. Se creează un cont/proiect pe [sanity.io](https://www.sanity.io) — acesta este „depozitul” unde
+   locuiesc toate textele, prețurile și fotografiile site-ului tău.
+2. Se generează câteva chei tehnice (Project ID, tokenuri) care leagă acest proiect de site-ul
+   `alexandramakeup.ro`.
+3. Se încarcă o singură dată conținutul inițial (textele și fotografiile cu care pornește site-ul).
+4. **Tu ești invitată ca membru al proiectului**, printr-un email de invitație de la Sanity —
+   apeși link-ul din email, te autentifici (recomandat cu contul tău Google, e cel mai simplu) și
+   de atunci încolo intri direct la `alexandramakeup.ro/studio` cu propriul cont, oricând.
+5. Se activează actualizarea automată a site-ului la fiecare Publish.
+
+Pașii tehnici complet detaliați — pas cu pas, cu exact ce buton se apasă și ce valoare se
+introduce — sunt în **`README.md`, secțiunea 3 („Configurarea unui proiect Sanity real”)**. Sunt
+scriși pentru persoana care configurează găzduirea, nu neapărat pentru tine, dar poți citi
+oricând ca să înțelegi fluxul.
+
+### Ce trebuie să-i comunici dezvoltatorului (sau invers, ce primești tu)
+
+- **Adresa ta de email**, ca să fii invitată ca membru al proiectului Sanity.
+- **Numărul de telefon, WhatsApp, adresa, programul și rețelele sociale reale** ale studioului —
+  ca să fie introduse corect din prima, nu cu valori placeholder.
+
+### Ce nu trebuie să faci niciodată tu
+
+- Nu rula comenzi tehnice (`npm run seed` sau altele) — este pasul unui dezvoltator, o singură
+  dată, înainte să începi să editezi conținut real. Dacă se repetă din greșeală după ce ai
+  introdus deja date reale, acestea pot fi suprascrise înapoi la conținutul demonstrativ (detalii
+  în `README.md`, secțiunea 3.14) — dar chiar și atunci, nimic nu se pierde definitiv: se poate
+  reveni din istoricul fiecărui document (secțiunea 15 din acest ghid).
+- Nu modifica variabile de mediu, Vercel sau setări CORS — nu ai nevoie de ele pentru folosirea
+  zilnică a panoului.
+
 ## 1. Cum intru în panou
 
 1. Deschide un browser (Chrome, Safari, Edge — orice) și mergi la:
