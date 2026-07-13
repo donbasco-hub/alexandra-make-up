@@ -5,27 +5,45 @@ import { ArrowLink } from "@/components/ui/ArrowLink";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { Reveal } from "@/components/motion/Reveal";
 import { formatPrice } from "@/lib/utils";
-import type { CourseView } from "@/types/content";
+import type { CourseView, DisplayImage } from "@/types/content";
 
 export function AcademyEditorial({
   title,
   tagline,
+  videoUrl,
+  image,
   courses,
 }: {
   title: string;
   tagline?: string;
+  videoUrl?: string;
+  image?: DisplayImage;
   courses: CourseView[];
 }) {
   const featured = courses[0];
+  const displayImage = image ?? featured?.mainImage;
 
   return (
     <section className="bg-ink overflow-hidden py-4 md:py-8">
       <div className="flex flex-col md:min-h-[92vh] md:flex-row md:items-stretch">
-        {featured ? (
+        {videoUrl ? (
+          <div className="bg-ink-soft relative aspect-[4/5] w-full md:aspect-auto md:w-1/2">
+            <video
+              className="absolute inset-0 h-full w-full object-cover"
+              src={videoUrl}
+              autoPlay
+              muted
+              loop
+              playsInline
+              poster={displayImage?.src}
+              data-cursor="PLAY"
+            />
+          </div>
+        ) : displayImage ? (
           <div className="bg-ink-soft relative aspect-[4/5] w-full md:aspect-auto md:w-1/2">
             <Image
-              src={featured.mainImage.src}
-              alt={featured.mainImage.alt}
+              src={displayImage.src}
+              alt={displayImage.alt}
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover"

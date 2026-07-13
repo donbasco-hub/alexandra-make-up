@@ -9,9 +9,11 @@ import type { PortfolioItemView } from "@/types/content";
 
 export function PortfolioEditorial({
   title,
+  subtitle,
   items,
 }: {
   title: string;
+  subtitle?: string;
   items: PortfolioItemView[];
 }) {
   const selection = items.slice(0, 8);
@@ -41,6 +43,13 @@ export function PortfolioEditorial({
           <Reveal delay={0.06}>
             <h2 className="text-display-3 text-espresso max-w-lg text-balance">{title}</h2>
           </Reveal>
+          {subtitle ? (
+            <Reveal delay={0.1}>
+              <p className="text-espresso-soft/85 mt-4 max-w-sm text-sm leading-relaxed">
+                {subtitle}
+              </p>
+            </Reveal>
+          ) : null}
         </div>
         <Reveal delay={0.1}>
           <ArrowLink href="/portofoliu" className="shrink-0">

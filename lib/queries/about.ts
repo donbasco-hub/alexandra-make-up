@@ -7,7 +7,9 @@ import type { AboutPageView } from "@/types/content";
 export async function getAboutPage(): Promise<AboutPageView> {
   const data = await sanityFetch<AboutPage>({
     query: `*[_type == "aboutPage"][0]{
-      pageTitle, intro, story, values, studioDescription, portrait, studioGallery, seo
+      pageTitle, intro, story, values, studioDescription,
+      portrait, portraitSecondary, signatureImage, behindTheScenesVideo{ asset->{ url } },
+      studioGallery, seo
     }`,
     tags: ["aboutPage"],
   });

@@ -7,6 +7,11 @@ presupune cunoștințe tehnice. Toate modificările se fac din panoul de adminis
 
 La prima accesare, te vei autentifica cu contul tău Sanity (email + parolă sau Google).
 
+> **Pentru un ghid pas-cu-pas, scris foarte simplu, cu exact fluxurile pe care le folosești zi
+> de zi** (schimbat o poză, adăugat o lucrare, ascuns o secțiune, revenit la o versiune veche),
+> vezi **`ALEXANDRA-ADMIN-GUIDE.md`**. Acest fișier (`CONTENT-GUIDE.md`) rămâne o referință mai
+> tehnică, pentru cine dezvoltă sau extinde site-ul.
+
 ---
 
 ## Cum schimb un preț
@@ -44,33 +49,46 @@ La prima accesare, te vei autentifica cu contul tău Sanity (email + parolă sau
 2. Tab-ul „Detalii & preț" → dezactivează comutatorul **„Activ (vizibil pe site)"**.
 3. Apasă **Publish**. Serviciul dispare din site, dar rămâne salvat — îl poți reactiva oricând.
 
-## Cum marchez un curs drept complet (grupă completă)
+## Cum marchez un curs drept complet (sau cu locuri limitate)
 
 1. **Cursuri** → alege cursul.
-2. Tab-ul „Detalii & preț" → câmpul **Statut** → alege **„Grupă completă"**.
-3. Apasă **Publish**. Pe site va apărea eticheta „Grupă completă" în loc de „Disponibil".
-4. Când se eliberează locuri, schimbă înapoi statutul la **„Disponibil"** și actualizează
-   numărul de **„Locuri disponibile"**.
+2. Tab-ul „Detalii & preț" → câmpul **Statut** → alege una dintre: „Disponibil", „Locuri
+   limitate", „Grupă completă", „În pregătire", „Indisponibil".
+3. Apasă **Publish**. Pe site va apărea eticheta corespunzătoare în loc de „Disponibil".
+4. Când se eliberează locuri, schimbă înapoi statutul și actualizează numărul de **„Locuri
+   disponibile"**.
 
 ## Cum schimb numărul de telefon, WhatsApp, email sau adresa
 
-1. Din meniul din stânga, alege **Date de contact**.
-2. Modifică telefonul, numărul de WhatsApp (fără spații, cu prefix de țară, ex: `407xxxxxxxx`),
-   emailul sau adresa completă a studioului.
-3. Apasă **Publish**. Aceste date apar automat în subsol, pe pagina de contact și în butonul
-   de WhatsApp de pe telefon.
+1. Din meniul din stânga, alege **Studio și locație** sau **Contact și WhatsApp** — amândouă
+   deschid același document (`contactInfo`), doar din unghiuri diferite, ca să nu existe
+   niciodată două locuri unde se editează același număr.
+2. Modifică telefonul, numărul de WhatsApp (accepți formatul local, ex: `0771 673 761` — este
+   normalizat automat la formatul internațional pentru linkurile de `tel:`/WhatsApp), emailul
+   sau adresa completă a studioului.
+3. Apasă **Publish**. Aceste date apar automat în antet, subsol, homepage, pagina de contact,
+   pagina de programare, structured data (JSON-LD) și în butonul de WhatsApp.
 
 ## Cum schimb linkul de Instagram
 
-1. **Date de contact** → câmpurile **„Nume utilizator Instagram"** și **„Link Instagram"**.
-2. Apasă **Publish**.
+1. **Contact și WhatsApp** → câmpurile **„Nume utilizator Instagram"** și **„Link Instagram"**.
+2. Apasă **Publish**. Dacă le lași necompletate, linkul de Instagram pur și simplu nu apare pe
+   site — nu se afișează niciodată un cont inventat.
 
 ## Cum editez textele de pe pagina principală
 
 1. Din meniul din stânga, alege **Pagina principală**.
-2. Are mai multe tab-uri: „Hero" (titlul mare de la început), „Secțiuni" (introducere, servicii,
-   cursuri, proces de programare, etc.) și „Înainte / după".
+2. Are mai multe tab-uri: „Vizibilitate secțiuni" (ascunde/arată fiecare scenă), „Hero" (titlul
+   mare de la început), „Secțiuni" (Manifest, The Face, Bridal, Occasion, Academy, Portofoliu,
+   CTA final) și „Înainte / după".
 3. Editează textul dorit și apasă **Publish**.
+
+## Cum ascund o secțiune întreagă de pe homepage
+
+1. **Pagina principală** → tab-ul **„Vizibilitate secțiuni"**.
+2. Dezactivează comutatorul secțiunii dorite (ex: „Arată secțiunea Bridal").
+3. Apasă **Publish**. Conținutul rămâne salvat — doar nu mai apare pe site, până reactivezi
+   comutatorul.
 
 ## Cum previzualizez o modificare înainte de publicare
 
@@ -88,6 +106,11 @@ Apasă butonul **Publish** (verde/plin), aflat de obicei în colțul din dreapta
 documentului pe care îl editezi. Dacă butonul este gri/inactiv, înseamnă că nu există
 modificări nepublicate.
 
+Odată apăsat Publish, modificarea ajunge automat pe site — de obicei în câteva secunde (dacă
+webhook-ul de revalidare este configurat, vezi `README.md` → secțiunea despre
+`SANITY_REVALIDATE_SECRET`), cel târziu în 60 de secunde (revalidare automată pe bază de timp,
+activă implicit). Nu este nevoie de redeploy, de GitHub sau de Vercel în niciun caz.
+
 ## Testimoniale — atenție
 
 Testimonialele existente la lansare sunt **exemple demonstrative**, marcate clar
@@ -98,5 +121,6 @@ demonstrativ"** din fiecare testimonial pentru a controla eticheta afișată pe 
 ## Cereri de programare și înscriere
 
 Toate cererile trimise de vizitatori prin formularele de pe site apar automat în secțiunea
-**„Programări și formulare"** din meniul Studio, chiar dacă nu ai configurat încă trimiterea de
-emailuri. Poți marca fiecare cerere ca „Nou", „Contactat" sau „Rezolvat" pentru a ține evidența.
+**„Cereri primite (programări și cursuri)"** din meniul Studio, chiar dacă nu ai configurat încă
+trimiterea de emailuri. Poți marca fiecare cerere ca „Nou", „Contactat" sau „Rezolvat" pentru a
+ține evidența.

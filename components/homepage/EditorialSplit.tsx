@@ -13,6 +13,7 @@ interface EditorialSplitProps {
   description?: string;
   meta?: string;
   image: DisplayImage;
+  videoUrl?: string;
   href: string;
   ctaLabel: string;
   reverse?: boolean;
@@ -27,6 +28,7 @@ export function EditorialSplit({
   description,
   meta,
   image,
+  videoUrl,
   href,
   ctaLabel,
   reverse = false,
@@ -43,13 +45,26 @@ export function EditorialSplit({
         )}
       >
         <div className="bg-nude-soft relative aspect-[4/5] w-full md:aspect-auto md:w-[62%]">
-          <Image
-            src={image.src}
-            alt={image.alt}
-            fill
-            sizes="(min-width: 768px) 62vw, 100vw"
-            className="object-cover"
-          />
+          {videoUrl ? (
+            <video
+              className="absolute inset-0 h-full w-full object-cover"
+              src={videoUrl}
+              autoPlay
+              muted
+              loop
+              playsInline
+              poster={image.src}
+              data-cursor="PLAY"
+            />
+          ) : (
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              sizes="(min-width: 768px) 62vw, 100vw"
+              className="object-cover"
+            />
+          )}
         </div>
 
         <div className="relative flex w-full flex-col justify-center px-6 py-12 md:w-[38%] md:px-10 lg:px-14">

@@ -183,6 +183,7 @@ export const course = defineType({
       options: {
         list: [
           { title: "Disponibil", value: "disponibil" },
+          { title: "Locuri limitate", value: "locuri_limitate" },
           { title: "Grupă completă", value: "grupa_completa" },
           { title: "În pregătire", value: "in_pregatire" },
           { title: "Indisponibil", value: "indisponibil" },
@@ -232,7 +233,16 @@ export const course = defineType({
       title: "Fotografie principală",
       type: "figure",
       group: "media",
+      description: "Folosită și ca poster pentru video, cât timp acesta se încarcă.",
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "video",
+      title: "Video (opțional, MP4)",
+      type: "file",
+      group: "media",
+      options: { accept: "video/mp4" },
+      description: "Un scurt video demonstrativ al cursului. Opțional.",
     }),
     defineField({
       name: "gallery",

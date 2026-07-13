@@ -44,11 +44,20 @@ export interface Service {
   featured?: boolean;
   active?: boolean;
   mainImage: Figure;
+  secondaryImage?: Figure;
+  video?: { asset?: { url?: string } };
+  beforeImage?: Figure;
+  afterImage?: Figure;
   gallery?: Figure[];
   seo?: Seo;
 }
 
-export type CourseStatus = "disponibil" | "grupa_completa" | "in_pregatire" | "indisponibil";
+export type CourseStatus =
+  | "disponibil"
+  | "locuri_limitate"
+  | "grupa_completa"
+  | "in_pregatire"
+  | "indisponibil";
 
 export interface CourseModule {
   title: string;
@@ -83,6 +92,7 @@ export interface Course {
   active?: boolean;
   testimonial?: Testimonial;
   mainImage: Figure;
+  video?: { asset?: { url?: string } };
   gallery?: Figure[];
   seo?: Seo;
 }
@@ -108,6 +118,7 @@ export interface PortfolioItem {
   featured?: boolean;
   active?: boolean;
   mainImage: Figure;
+  video?: { asset?: { url?: string } };
   additionalImages?: Figure[];
 }
 
@@ -153,10 +164,23 @@ export interface BeforeAfterPair {
 }
 
 export interface Homepage {
+  showManifest?: boolean;
+  showFace?: boolean;
+  showBridal?: boolean;
+  showOccasion?: boolean;
+  showBeforeAfter?: boolean;
+  showBeautyMotion?: boolean;
+  showAcademy?: boolean;
+  showPortfolio?: boolean;
+  showArtist?: boolean;
+  showFinalCta?: boolean;
+  showLocation?: boolean;
   heroTitle: string;
   heroSubtitle?: string;
   heroImage?: Figure;
   heroVideo?: { asset?: { url?: string } };
+  heroVideoMobile?: { asset?: { url?: string } };
+  heroOverlay?: "light" | "medium" | "dark";
   heroEditionCode?: string;
   heroMicrotext?: string;
   heroPrimaryCta?: CtaButton;
@@ -176,12 +200,19 @@ export interface Homepage {
   detailGallery?: Figure[];
   coursesTitle?: string;
   coursesIntro?: string;
+  academyVideo?: { asset?: { url?: string } };
+  academyImage?: Figure;
+  academySelectedCourses?: Course[];
   galleryTitle?: string;
+  gallerySubtitle?: string;
+  portfolioSelectedItems?: PortfolioItem[];
   processTitle?: string;
   processSteps?: ProcessStep[];
   instagramTitle?: string;
   finalCtaTitle?: string;
   finalCtaText?: string;
+  finalCtaImage?: Figure;
+  finalCtaVideo?: { asset?: { url?: string } };
   beforeAfterTitle?: string;
   beforeAfterIntro?: string;
   beforeAfterPairs?: BeforeAfterPair[];
@@ -200,6 +231,9 @@ export interface AboutPage {
   values?: AboutValue[];
   studioDescription?: PortableTextBlock[];
   portrait?: Figure;
+  portraitSecondary?: Figure;
+  signatureImage?: Figure;
+  behindTheScenesVideo?: { asset?: { url?: string } };
   studioGallery?: Figure[];
   seo?: Seo;
 }

@@ -96,6 +96,13 @@ export const portfolioItem = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: "video",
+      title: "Video (opțional, MP4)",
+      type: "file",
+      group: "media",
+      options: { accept: "video/mp4" },
+    }),
+    defineField({
       name: "additionalImages",
       title: "Fotografii suplimentare",
       type: "array",

@@ -66,7 +66,7 @@ export function courseJsonLd(course: CourseView) {
       price: course.promoPrice ?? course.price,
       priceCurrency: course.currency === "lei" ? "RON" : course.currency,
       availability:
-        course.status === "disponibil"
+        course.status === "disponibil" || course.status === "locuri_limitate"
           ? "https://schema.org/InStock"
           : "https://schema.org/SoldOut",
     },

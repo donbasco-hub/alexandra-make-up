@@ -516,9 +516,21 @@ export const demoLegalPages: LegalPageView[] = [
 ];
 
 export const demoHomepage: HomepageView = {
+  showManifest: true,
+  showFace: true,
+  showBridal: true,
+  showOccasion: true,
+  showBeforeAfter: true,
+  showBeautyMotion: true,
+  showAcademy: true,
+  showPortfolio: true,
+  showArtist: true,
+  showFinalCta: true,
+  showLocation: true,
   heroTitle: "MAKE-UP\nIS THE\nATTITUDE.",
   heroSubtitle: "Studio & Academy · Râmnicu Vâlcea",
   heroImage: img("hero-portrait.svg", "Machiaj editorial, studio Alexandra Make Up"),
+  heroOverlay: "medium",
   heroEditionCode: "AM / 01",
   heroMicrotext: "Beauty, technique, presence.",
   heroPrimaryCta: { label: "Rezervă experiența", href: "/programare", style: "primary" },
@@ -546,7 +558,10 @@ export const demoHomepage: HomepageView = {
   ],
   coursesTitle: "Cursuri de make-up",
   coursesIntro: "Learn the technique. Develop the eye. Build your signature.",
+  academySelectedCourses: [],
   galleryTitle: "Din portofoliu",
+  gallerySubtitle: "O selecție de machiaje reale, din studio.",
+  portfolioSelectedItems: [],
   processTitle: "Cum decurge o programare",
   processSteps: [
     {

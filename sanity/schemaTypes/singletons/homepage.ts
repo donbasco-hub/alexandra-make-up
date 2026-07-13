@@ -7,12 +7,93 @@ export const homepage = defineType({
   type: "document",
   icon: icons.home,
   groups: [
-    { name: "hero", title: "Hero", default: true },
+    { name: "vizibilitate", title: "Vizibilitate secțiuni", default: true },
+    { name: "hero", title: "Hero" },
     { name: "sections", title: "Secțiuni" },
     { name: "beforeAfter", title: "Înainte / după" },
     { name: "seo", title: "SEO" },
   ],
   fields: [
+    // VIZIBILITATE SECȚIUNI — pentru a ascunde/afișa o secțiune fără să ștergi conținutul.
+    defineField({
+      name: "showManifest",
+      title: "Arată secțiunea „Manifest”",
+      type: "boolean",
+      group: "vizibilitate",
+      initialValue: true,
+    }),
+    defineField({
+      name: "showFace",
+      title: "Arată secțiunea „The Face” (close-up)",
+      type: "boolean",
+      group: "vizibilitate",
+      initialValue: true,
+    }),
+    defineField({
+      name: "showBridal",
+      title: "Arată secțiunea „Bridal”",
+      type: "boolean",
+      group: "vizibilitate",
+      initialValue: true,
+    }),
+    defineField({
+      name: "showOccasion",
+      title: "Arată secțiunea „Occasion”",
+      type: "boolean",
+      group: "vizibilitate",
+      initialValue: true,
+    }),
+    defineField({
+      name: "showBeforeAfter",
+      title: "Arată secțiunea „Înainte și după”",
+      type: "boolean",
+      group: "vizibilitate",
+      initialValue: true,
+    }),
+    defineField({
+      name: "showBeautyMotion",
+      title: "Arată secțiunea „Beauty Motion”",
+      type: "boolean",
+      group: "vizibilitate",
+      initialValue: true,
+    }),
+    defineField({
+      name: "showAcademy",
+      title: "Arată secțiunea „Academy” (cursuri)",
+      type: "boolean",
+      group: "vizibilitate",
+      initialValue: true,
+    }),
+    defineField({
+      name: "showPortfolio",
+      title: "Arată secțiunea „Portofoliu”",
+      type: "boolean",
+      group: "vizibilitate",
+      initialValue: true,
+    }),
+    defineField({
+      name: "showArtist",
+      title: "Arată secțiunea „Alexandra”",
+      type: "boolean",
+      group: "vizibilitate",
+      initialValue: true,
+    }),
+    defineField({
+      name: "showFinalCta",
+      title: "Arată secțiunea finală de programare",
+      type: "boolean",
+      group: "vizibilitate",
+      initialValue: true,
+    }),
+    defineField({
+      name: "showLocation",
+      title: "Arată secțiunea de locație",
+      type: "boolean",
+      group: "vizibilitate",
+      initialValue: true,
+      description: "Adresa, telefonul și harta se editează din „Studio și locație”.",
+    }),
+
     // HERO
     defineField({
       name: "heroTitle",
@@ -40,12 +121,37 @@ export const homepage = defineType({
     }),
     defineField({
       name: "heroVideo",
-      title: "Video hero (opțional, MP4)",
+      title: "Video hero — desktop (opțional, MP4)",
       type: "file",
       group: "hero",
       options: { accept: "video/mp4" },
       description:
-        "Dacă este completat, videoclipul înlocuiește fotografia. Fără sunet, fișier optimizat.",
+        "Dacă este completat, videoclipul înlocuiește fotografia pe ecrane mari. Fără sunet, fișier optimizat.",
+    }),
+    defineField({
+      name: "heroVideoMobile",
+      title: "Video hero — mobil (opțional, MP4)",
+      type: "file",
+      group: "hero",
+      options: { accept: "video/mp4" },
+      description:
+        "Opțional. Dacă lipsește, pe mobil se folosește tot videoclipul desktop (sau fotografia, dacă niciun video nu este încărcat). Recomandat: fișier mai mic, potrivit pentru date mobile.",
+    }),
+    defineField({
+      name: "heroOverlay",
+      title: "Intensitate umbrire peste imagine/video",
+      type: "string",
+      group: "hero",
+      options: {
+        list: [
+          { title: "Discretă", value: "light" },
+          { title: "Medie (recomandat)", value: "medium" },
+          { title: "Puternică", value: "dark" },
+        ],
+        layout: "radio",
+      },
+      initialValue: "medium",
+      description: "Controlează cât de lizibil este textul peste fotografie/video.",
     }),
     defineField({
       name: "heroEditionCode",
@@ -188,11 +294,52 @@ export const homepage = defineType({
       initialValue: "Learn the technique. Develop the eye. Build your signature.",
     }),
     defineField({
+      name: "academyVideo",
+      title: "Video Academy (opțional, MP4)",
+      type: "file",
+      group: "sections",
+      options: { accept: "video/mp4" },
+      description: "Video scurt cu Alexandra la lucru cu o cursantă. Opțional.",
+    }),
+    defineField({
+      name: "academyImage",
+      title: "Fotografie Academy (rezervă dacă nu există video)",
+      type: "figure",
+      group: "sections",
+      description: "Dacă lipsește, se folosește automat fotografia primului curs selectat.",
+    }),
+    defineField({
+      name: "academySelectedCourses",
+      title: "Cursuri afișate pe homepage",
+      type: "array",
+      group: "sections",
+      of: [defineArrayMember({ type: "reference", to: [{ type: "course" }] })],
+      description:
+        "Alege manual ce cursuri apar în secțiunea Academy și în ce ordine. Dacă lași gol, se afișează automat primele 3 cursuri active, în ordinea lor.",
+      validation: (rule) => rule.max(4),
+    }),
+    defineField({
       name: "galleryTitle",
-      title: "Titlu — galerie selectată",
+      title: "Titlu — galerie selectată (Portofoliu)",
       type: "string",
       group: "sections",
       initialValue: "Din portofoliu",
+    }),
+    defineField({
+      name: "gallerySubtitle",
+      title: "Subtitlu — galerie selectată",
+      type: "string",
+      group: "sections",
+    }),
+    defineField({
+      name: "portfolioSelectedItems",
+      title: "Lucrări afișate pe homepage",
+      type: "array",
+      group: "sections",
+      of: [defineArrayMember({ type: "reference", to: [{ type: "portfolioItem" }] })],
+      description:
+        "Alege manual ce lucrări apar în banda de portofoliu de pe homepage și în ce ordine. Dacă lași gol, se afișează automat lucrările evidențiate.",
+      validation: (rule) => rule.max(8),
     }),
     defineField({
       name: "processTitle",
@@ -245,6 +392,20 @@ export const homepage = defineType({
       rows: 2,
       group: "sections",
       initialValue: "Alexandra Make Up · Regina Maria nr. 7 · Râmnicu Vâlcea",
+    }),
+    defineField({
+      name: "finalCtaImage",
+      title: "Fotografie fundal — CTA final (opțional)",
+      type: "figure",
+      group: "sections",
+    }),
+    defineField({
+      name: "finalCtaVideo",
+      title: "Video fundal — CTA final (opțional, MP4)",
+      type: "file",
+      group: "sections",
+      options: { accept: "video/mp4" },
+      description: "Dacă este completat, înlocuiește fotografia de fundal.",
     }),
 
     // BEFORE/AFTER

@@ -32,11 +32,20 @@ export interface ServiceView {
   duration: string;
   featured: boolean;
   mainImage: DisplayImage;
+  secondaryImage?: DisplayImage;
+  videoUrl?: string;
+  beforeImage?: DisplayImage;
+  afterImage?: DisplayImage;
   gallery: DisplayImage[];
   seo?: SeoView;
 }
 
-export type CourseStatus = "disponibil" | "grupa_completa" | "in_pregatire" | "indisponibil";
+export type CourseStatus =
+  | "disponibil"
+  | "locuri_limitate"
+  | "grupa_completa"
+  | "in_pregatire"
+  | "indisponibil";
 
 export interface CourseModuleView {
   title: string;
@@ -79,6 +88,7 @@ export interface CourseView {
   featured: boolean;
   testimonial?: TestimonialView;
   mainImage: DisplayImage;
+  videoUrl?: string;
   gallery: DisplayImage[];
   seo?: SeoView;
 }
@@ -96,6 +106,7 @@ export interface PortfolioItemView {
   date?: string;
   featured: boolean;
   mainImage: DisplayImage;
+  videoUrl?: string;
   additionalImages: DisplayImage[];
 }
 
@@ -133,10 +144,23 @@ export interface BeforeAfterPairView {
 }
 
 export interface HomepageView {
+  showManifest: boolean;
+  showFace: boolean;
+  showBridal: boolean;
+  showOccasion: boolean;
+  showBeforeAfter: boolean;
+  showBeautyMotion: boolean;
+  showAcademy: boolean;
+  showPortfolio: boolean;
+  showArtist: boolean;
+  showFinalCta: boolean;
+  showLocation: boolean;
   heroTitle: string;
   heroSubtitle?: string;
   heroImage?: DisplayImage;
   heroVideoUrl?: string;
+  heroVideoMobileUrl?: string;
+  heroOverlay: "light" | "medium" | "dark";
   heroEditionCode?: string;
   heroMicrotext?: string;
   heroPrimaryCta: CtaButtonView;
@@ -156,12 +180,19 @@ export interface HomepageView {
   detailGallery: DisplayImage[];
   coursesTitle: string;
   coursesIntro?: string;
+  academyVideoUrl?: string;
+  academyImage?: DisplayImage;
+  academySelectedCourses: CourseView[];
   galleryTitle: string;
+  gallerySubtitle?: string;
+  portfolioSelectedItems: PortfolioItemView[];
   processTitle: string;
   processSteps: ProcessStepView[];
   instagramTitle: string;
   finalCtaTitle: string;
   finalCtaText?: string;
+  finalCtaImage?: DisplayImage;
+  finalCtaVideoUrl?: string;
   beforeAfterTitle: string;
   beforeAfterIntro?: string;
   beforeAfterPairs: BeforeAfterPairView[];
@@ -180,6 +211,9 @@ export interface AboutPageView {
   values: AboutValueView[];
   studioDescription?: unknown[];
   portrait?: DisplayImage;
+  portraitSecondary?: DisplayImage;
+  signatureImage?: DisplayImage;
+  behindTheScenesVideoUrl?: string;
   studioGallery: DisplayImage[];
   seo?: SeoView;
 }

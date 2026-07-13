@@ -4,11 +4,11 @@ import { demoCourses } from "@/lib/demo-data";
 import type { Course } from "@/types/sanity";
 import type { CourseView } from "@/types/content";
 
-const COURSE_FIELDS = `{
+export const COURSE_FIELDS = `{
   _id, title, "slug": slug.current, subtitle, shortDescription, fullDescription,
   benefits, included, kitItems, requirements, curriculum, price, promoPrice, currency,
   duration, format, level, totalSeats, availableSeats, nextStartDate, status, ctaLabel,
-  order, featured, active, mainImage, gallery, seo,
+  order, featured, active, mainImage, video{ asset->{ url } }, gallery, seo,
   "testimonial": testimonial->{ _id, clientName, quote, rating, context, photo, isDemoContent }
 }`;
 

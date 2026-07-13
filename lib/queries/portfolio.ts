@@ -4,9 +4,9 @@ import { demoPortfolioCategories, demoPortfolioItems } from "@/lib/demo-data";
 import type { PortfolioCategory, PortfolioItem } from "@/types/sanity";
 import type { PortfolioCategoryView, PortfolioItemView } from "@/types/content";
 
-const ITEM_FIELDS = `{
+export const ITEM_FIELDS = `{
   _id, title, "slug": slug.current, makeupType, description, photographer, model, date,
-  order, featured, active, mainImage, additionalImages,
+  order, featured, active, mainImage, video{ asset->{ url } }, additionalImages,
   "category": category->{ "title": title, "slug": slug.current }
 }`;
 

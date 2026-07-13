@@ -46,13 +46,18 @@ export default async function HomePage() {
   const bridal = services.find((s) => s.slug === "machiaj-de-mireasa") ?? services[0];
   const occasion = services.find((s) => s.slug === "machiaj-de-ocazie") ?? services[1];
 
+  const academyCourses =
+    homepage.academySelectedCourses.length > 0 ? homepage.academySelectedCourses : courses.slice(0, 3);
+  const portfolioSelection =
+    homepage.portfolioSelectedItems.length > 0 ? homepage.portfolioSelectedItems : portfolioItems;
+
   return (
     <div className={fontDisplay.variable}>
       <HeroCinematic homepage={homepage} />
-      <Manifesto homepage={homepage} />
-      <FaceScene homepage={homepage} />
+      {homepage.showManifest ? <Manifesto homepage={homepage} /> : null}
+      {homepage.showFace ? <FaceScene homepage={homepage} /> : null}
 
-      {bridal ? (
+      {homepage.showBridal && bridal ? (
         <EditorialSplit
           eyebrow="Bridal"
           title={homepage.bridalSceneTitle ?? "BRIDAL, REIMAGINED"}
@@ -61,13 +66,14 @@ export default async function HomePage() {
           description={bridal.shortDescription}
           meta={`${formatPrice(bridal.price, bridal.currency, bridal.pricePrefix)} · ${bridal.duration}`}
           image={bridal.mainImage}
+          videoUrl={bridal.videoUrl}
           href={`/servicii/${bridal.slug}`}
           ctaLabel="Descoperă serviciul"
           tone="light"
         />
       ) : null}
 
-      {occasion ? (
+      {homepage.showOccasion && occasion ? (
         <EditorialSplit
           eyebrow="Occasion"
           title={homepage.occasionSceneTitle ?? "YOUR MOMENT. AMPLIFIED."}
@@ -76,6 +82,7 @@ export default async function HomePage() {
           description={occasion.shortDescription}
           meta={`${formatPrice(occasion.price, occasion.currency, occasion.pricePrefix)} · ${occasion.duration}`}
           image={occasion.mainImage}
+          videoUrl={occasion.videoUrl}
           href={`/servicii/${occasion.slug}`}
           ctaLabel="Descoperă serviciul"
           reverse
@@ -83,13 +90,27 @@ export default async function HomePage() {
         />
       ) : null}
 
-      <BeforeAfterEditorial homepage={homepage} />
-      <BeautyMotionStrip homepage={homepage} />
-      <AcademyEditorial title={homepage.coursesTitle} tagline={homepage.coursesIntro} courses={courses.slice(0, 3)} />
-      <PortfolioEditorial title={homepage.galleryTitle} items={portfolioItems} />
-      <ArtistSection about={about} />
-      <CtaStatement homepage={homepage} />
-      <LocationEditorial contact={contact} />
+      {homepage.showBeforeAfter ? <BeforeAfterEditorial homepage={homepage} /> : null}
+      {homepage.showBeautyMotion ? <BeautyMotionStrip homepage={homepage} /> : null}
+      {homepage.showAcademy ? (
+        <AcademyEditorial
+          title={homepage.coursesTitle}
+          tagline={homepage.coursesIntro}
+          videoUrl={homepage.academyVideoUrl}
+          image={homepage.academyImage}
+          courses={academyCourses}
+        />
+      ) : null}
+      {homepage.showPortfolio ? (
+        <PortfolioEditorial
+          title={homepage.galleryTitle}
+          subtitle={homepage.gallerySubtitle}
+          items={portfolioSelection}
+        />
+      ) : null}
+      {homepage.showArtist ? <ArtistSection about={about} /> : null}
+      {homepage.showFinalCta ? <CtaStatement homepage={homepage} /> : null}
+      {homepage.showLocation ? <LocationEditorial contact={contact} /> : null}
     </div>
   );
 }

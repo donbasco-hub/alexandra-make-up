@@ -73,6 +73,7 @@ Vezi `.env.example` pentru lista completă, cu explicații. Rezumat:
 | `NEXT_PUBLIC_SANITY_API_VERSION` | Nu          | Implicit o dată fixă                                               |
 | `SANITY_API_READ_TOKEN`          | Nu*         | Necesar pentru preview/draft mode                                  |
 | `SANITY_API_WRITE_TOKEN`         | Nu*         | Necesar pentru seed și salvarea cererilor din formulare            |
+| `SANITY_REVALIDATE_SECRET`       | Nu*         | Actualizare instantă la Publish — vezi secțiunea 6.1                |
 | `NEXT_PUBLIC_SITE_URL`           | Recomandat  | Domeniul public, folosit în SEO                                    |
 | `RESEND_API_KEY`                 | Nu*         | Fără ea, formularele funcționează demonstrativ (fără email trimis) |
 | `RESEND_FROM_EMAIL`              | Nu          | Adresa expeditor                                                   |
@@ -95,6 +96,29 @@ Studio-ul include **Presentation Tool** cu Visual Editing: din `/studio`, tab-ul
 afișează site-ul live într-un iframe, cu editare vizuală — poți da click pe un text din preview
 pentru a ajunge direct la câmpul corespunzător din formularul de editare. Modificările nepublicate
 apar imediat în preview (draft mode), fără să afecteze vizitatorii site-ului public.
+
+## 6.1 Actualizare instantă a site-ului la Publish (webhook)
+
+Fără nicio configurare suplimentară, site-ul preia oricum conținutul nou din Sanity automat, în
+cel mult 60 de secunde (revalidare pe bază de timp, activă implicit — vezi
+`sanity/lib/fetch.ts`). Pentru actualizare aproape instantă (de obicei sub 10 secunde), fără
+niciun cost suplimentar de infrastructură:
+
+1. Generează o valoare secretă (orice șir aleatoriu lung, ex. cu `openssl rand -hex 32`) și
+   pune-o în variabila de mediu `SANITY_REVALIDATE_SECRET` (local și în Vercel).
+2. Pe [manage.sanity.io](https://manage.sanity.io) → proiectul tău → **API** → **Webhooks** →
+   „Add webhook".
+3. **URL**: `https://alexandramakeup.ro/api/revalidate` (sau domeniul tău).
+4. **Dataset**: `production` (sau cel folosit).
+5. **Trigger on**: Create, Update, Delete.
+6. **Projection**: `{"_type": _type, "slug": slug.current}`.
+7. **Secret**: aceeași valoare pusă la pasul 1.
+8. Salvează. Din acest moment, orice Publish din Studio declanșează instant actualizarea site-ului
+   (`app/api/revalidate/route.ts` verifică semnătura webhook-ului și invalidează cache-ul exact
+   pentru tipul de conținut modificat).
+
+Această configurare se face o singură dată, de către persoana care administrează găzduirea — nu
+necesită nicio acțiune ulterioară din partea Alexandrei.
 
 ## 7. Publicarea pe Vercel
 

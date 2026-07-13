@@ -64,9 +64,30 @@ export const aboutPage = defineType({
     }),
     defineField({
       name: "portrait",
-      title: "Fotografie portret Alexandra",
+      title: "Fotografie portret Alexandra (principală)",
       type: "figure",
       group: "media",
+    }),
+    defineField({
+      name: "portraitSecondary",
+      title: "Fotografie portret Alexandra (secundară, opțional)",
+      type: "figure",
+      group: "media",
+      description: "Un al doilea portret, folosit ca alternativă sau lângă primul.",
+    }),
+    defineField({
+      name: "signatureImage",
+      title: "Semnătură (fotografie sau scan, opțional)",
+      type: "figure",
+      group: "media",
+      description: "O fotografie a semnăturii Alexandrei, dacă există una scanată.",
+    }),
+    defineField({
+      name: "behindTheScenesVideo",
+      title: "Video „behind the scenes” (opțional, MP4)",
+      type: "file",
+      group: "media",
+      options: { accept: "video/mp4" },
     }),
     defineField({
       name: "studioGallery",

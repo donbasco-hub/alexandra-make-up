@@ -1,12 +1,41 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { Reveal } from "@/components/motion/Reveal";
 import type { HomepageView } from "@/types/content";
 
 export function CtaStatement({ homepage }: { homepage: HomepageView }) {
+  const hasBackground = Boolean(homepage.finalCtaImage || homepage.finalCtaVideoUrl);
+
   return (
-    <section className="bg-ink py-28 md:py-40">
-      <div className="container-editorial text-center">
+    <section className="bg-ink relative overflow-hidden py-28 md:py-40">
+      {hasBackground ? (
+        <>
+          {homepage.finalCtaVideoUrl ? (
+            <video
+              className="absolute inset-0 h-full w-full object-cover"
+              src={homepage.finalCtaVideoUrl}
+              autoPlay
+              muted
+              loop
+              playsInline
+              poster={homepage.finalCtaImage?.src}
+              data-cursor="PLAY"
+            />
+          ) : homepage.finalCtaImage ? (
+            <Image
+              src={homepage.finalCtaImage.src}
+              alt={homepage.finalCtaImage.alt}
+              fill
+              sizes="100vw"
+              className="object-cover"
+            />
+          ) : null}
+          <div aria-hidden="true" className="bg-ink/70 absolute inset-0" />
+        </>
+      ) : null}
+
+      <div className="container-editorial relative text-center">
         <Reveal>
           <p className="eyebrow-label text-rose-light mb-8">Programare</p>
         </Reveal>

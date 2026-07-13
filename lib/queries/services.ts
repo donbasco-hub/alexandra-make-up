@@ -7,7 +7,8 @@ import type { ServiceView } from "@/types/content";
 const SERVICE_FIELDS = `{
   _id, name, "slug": slug.current, shortDescription, longDescription,
   benefits, included, recommendations, price, currency, pricePrefix, duration,
-  order, featured, active, mainImage, gallery, seo
+  order, featured, active, mainImage, secondaryImage, video{ asset->{ url } },
+  beforeImage, afterImage, gallery, seo
 }`;
 
 export async function getServices(): Promise<ServiceView[]> {
