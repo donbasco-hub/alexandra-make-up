@@ -10,9 +10,11 @@ import type { NavLinkView } from "@/types/content";
 export function MobileNav({
   links,
   primaryCtaLabel,
+  light = false,
 }: {
   links: NavLinkView[];
   primaryCtaLabel: string;
+  light?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -42,14 +44,22 @@ export function MobileNav({
       >
         <span
           className={cn(
-            "bg-espresso h-px w-6 transition-transform",
+            "h-px w-6 transition-transform",
+            light && !open ? "bg-bone" : "bg-espresso",
             open && "translate-y-[3.5px] rotate-45",
           )}
         />
-        <span className={cn("bg-espresso h-px w-6 transition-opacity", open && "opacity-0")} />
         <span
           className={cn(
-            "bg-espresso h-px w-6 transition-transform",
+            "h-px w-6 transition-opacity",
+            light && !open ? "bg-bone" : "bg-espresso",
+            open && "opacity-0",
+          )}
+        />
+        <span
+          className={cn(
+            "h-px w-6 transition-transform",
+            light && !open ? "bg-bone" : "bg-espresso",
             open && "-translate-y-[3.5px] -rotate-45",
           )}
         />

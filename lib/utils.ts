@@ -9,14 +9,28 @@ export function formatPrice(price: number, currency = "lei", prefix?: string) {
   return `${prefix ? `${prefix} ` : ""}${formatted} ${currency}`;
 }
 
+/** Normalizes a Romanian phone number (local "07xx..." or intl "+40 7xx...") to bare E.164 digits. */
+function digitsRo(phone: string) {
+  const raw = phone.replace(/[^\d]/g, "");
+  return raw.startsWith("0") ? `40${raw.slice(1)}` : raw;
+}
+
 export function whatsappHref(whatsapp: string, message?: string) {
-  const digits = whatsapp.replace(/[^\d]/g, "");
+  const digits = digitsRo(whatsapp);
   const text = message ? `?text=${encodeURIComponent(message)}` : "";
   return `https://wa.me/${digits}${text}`;
 }
 
 export function telHref(phone: string) {
-  return `tel:${phone.replace(/[^\d+]/g, "")}`;
+  return `tel:+${digitsRo(phone)}`;
+}
+
+export function mapsSearchHref(address: string) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+}
+
+export function mapsDirectionsHref(address: string) {
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`;
 }
 
 const HTML_ESCAPES: Record<string, string> = {

@@ -1,12 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="525" viewBox="0 0 1000 525">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#F7F3EE"/>
-      <stop offset="100%" stop-color="#E7DAD5"/>
-    </linearGradient>
-  </defs>
-  <rect width="1000" height="525" fill="url(#g)"/>
-  <rect x="24" y="24" width="952" height="477" fill="none" stroke="#B7A89A" stroke-width="1.5"/>
-  <text x="50%" y="46%" text-anchor="middle" font-family="Georgia, serif" font-size="38" fill="#211C19" letter-spacing="1">Alexandra Make Up</text>
-  <text x="50%" y="54%" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#8F8073" letter-spacing="0.5">imagine social media implicită</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  
+    <rect width="1200" height="630" fill="#1f160f"/>
+    <path d="M1200,0 L1200,630 L480,630 L792,0 Z" fill="#4a2c1f" opacity="0.92"/>
+    <circle cx="1008" cy="101" r="151" fill="#cf8266" opacity="0.4"/>
+  
+  <g fill="#e8c9b3" opacity="0.4"><circle cx="286" cy="86" r="2.5" /><circle cx="548" cy="246" r="1.7" /><circle cx="973" cy="580" r="1.1" /><circle cx="863" cy="90" r="1.3" /><circle cx="716" cy="298" r="1.4" /><circle cx="1033" cy="207" r="2.1" /><circle cx="1114" cy="80" r="2.3" /><circle cx="259" cy="179" r="1.1" /><circle cx="168" cy="137" r="2.6" /><circle cx="141" cy="215" r="2.4" /><circle cx="678" cy="48" r="1.1" /><circle cx="1078" cy="526" r="1.4" /><circle cx="643" cy="22" r="2.0" /><circle cx="1071" cy="60" r="2.1" /><circle cx="463" cy="271" r="2.3" /><circle cx="519" cy="289" r="1.6" /><circle cx="539" cy="375" r="2.5" /><circle cx="1023" cy="161" r="2.3" /><circle cx="71" cy="542" r="1.5" /><circle cx="583" cy="518" r="1.1" /><circle cx="658" cy="353" r="1.7" /><circle cx="798" cy="309" r="2.4" /><circle cx="301" cy="19" r="1.9" /><circle cx="868" cy="375" r="1.2" /><circle cx="600" cy="379" r="0.9" /><circle cx="1195" cy="294" r="1.8" /><circle cx="754" cy="383" r="1.1" /><circle cx="976" cy="278" r="1.2" /><circle cx="1163" cy="241" r="1.2" /><circle cx="614" cy="535" r="1.8" /><circle cx="1028" cy="163" r="1.9" /><circle cx="506" cy="17" r="2.4" /><circle cx="749" cy="360" r="2.0" /><circle cx="1055" cy="193" r="1.7" /><circle cx="725" cy="411" r="2.1" /><circle cx="259" cy="14" r="2.3" /><circle cx="156" cy="525" r="1.0" /><circle cx="918" cy="318" r="1.0" /><circle cx="644" cy="284" r="1.1" /><circle cx="1033" cy="57" r="2.1" /><circle cx="187" cy="528" r="1.1" /><circle cx="1004" cy="69" r="2.6" /><circle cx="385" cy="205" r="1.7" /><circle cx="30" cy="566" r="1.2" /><circle cx="439" cy="156" r="1.8" /><circle cx="912" cy="497" r="2.3" /></g>
+  <svg x="288.0" y="100.8" width="672.0" height="352.8" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><path d="M35 20 C48 15 65 17 73 29 C79 37 76 44 82 48 C86 51 86 55 80 57 C76 59 74 62 76 66 C77 69 74 72 68 73 C63 74 60 77 61 81 C62 85 58 89 52 90 C44 91 27 89 20 78 C13 67 15 51 20 41 C22 35 20 26 35 20 Z" fill="#e8c9b3" fill-opacity="0.88" /></svg>
+  <rect x="14" y="14" width="1172" height="602" fill="none" stroke="#e8c9b3" stroke-opacity="0.3" stroke-width="1.5"/>
+  
 </svg>

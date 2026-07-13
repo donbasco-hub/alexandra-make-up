@@ -1,12 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 1000 1250">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#F7F3EE"/>
-      <stop offset="100%" stop-color="#E7DAD5"/>
-    </linearGradient>
-  </defs>
-  <rect width="1000" height="1250" fill="url(#g)"/>
-  <rect x="24" y="24" width="952" height="1202" fill="none" stroke="#B7A89A" stroke-width="1.5"/>
-  <text x="50%" y="46%" text-anchor="middle" font-family="Georgia, serif" font-size="38" fill="#211C19" letter-spacing="1">Experiența din studio</text>
-  <text x="50%" y="54%" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#8F8073" letter-spacing="0.5">fotografie de înlocuit</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  
+    <rect width="1600" height="1000" fill="#231a15"/>
+    <path d="M1600,0 L1600,1000 L640,1000 L1056,0 Z" fill="#382a1f" opacity="0.92"/>
+    <circle cx="1344" cy="160" r="240" fill="#c6ad8f" opacity="0.4"/>
+  
+  <g fill="#d8c4bd" opacity="0.4"><circle cx="67" cy="59" r="1.0" /><circle cx="9" cy="3" r="1.9" /><circle cx="1502" cy="56" r="2.7" /><circle cx="414" cy="635" r="2.3" /><circle cx="611" cy="155" r="1.4" /><circle cx="1160" cy="34" r="2.7" /><circle cx="1128" cy="689" r="1.3" /><circle cx="1180" cy="536" r="1.8" /><circle cx="385" cy="992" r="1.2" /><circle cx="1008" cy="473" r="2.1" /><circle cx="516" cy="396" r="1.7" /><circle cx="1176" cy="178" r="2.5" /><circle cx="454" cy="236" r="1.6" /><circle cx="618" cy="986" r="1.6" /><circle cx="734" cy="844" r="1.4" /><circle cx="1468" cy="228" r="1.8" /><circle cx="287" cy="554" r="1.8" /><circle cx="1058" cy="239" r="2.1" /><circle cx="1248" cy="700" r="1.6" /><circle cx="1523" cy="352" r="1.2" /><circle cx="949" cy="613" r="1.4" /><circle cx="195" cy="900" r="1.4" /><circle cx="1525" cy="629" r="1.8" /><circle cx="807" cy="217" r="1.6" /><circle cx="308" cy="80" r="1.6" /><circle cx="694" cy="635" r="2.4" /><circle cx="1032" cy="299" r="1.3" /><circle cx="388" cy="489" r="2.6" /><circle cx="1029" cy="620" r="1.6" /><circle cx="423" cy="111" r="1.0" /><circle cx="835" cy="377" r="1.3" /><circle cx="1332" cy="835" r="1.7" /><circle cx="981" cy="901" r="1.0" /><circle cx="448" cy="994" r="1.8" /><circle cx="401" cy="528" r="1.3" /><circle cx="1505" cy="921" r="2.0" /><circle cx="1228" cy="590" r="1.0" /><circle cx="236" cy="951" r="2.7" /><circle cx="796" cy="420" r="2.4" /><circle cx="375" cy="416" r="0.9" /><circle cx="1239" cy="353" r="2.6" /><circle cx="854" cy="649" r="1.0" /><circle cx="1488" cy="720" r="2.2" /><circle cx="608" cy="984" r="1.7" /><circle cx="479" cy="856" r="1.8" /><circle cx="168" cy="754" r="1.7" /></g>
+  <svg x="384.0" y="160.0" width="896.0" height="560.0" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><path d="M35 20 C48 15 65 17 73 29 C79 37 76 44 82 48 C86 51 86 55 80 57 C76 59 74 62 76 66 C77 69 74 72 68 73 C63 74 60 77 61 81 C62 85 58 89 52 90 C44 91 27 89 20 78 C13 67 15 51 20 41 C22 35 20 26 35 20 Z" fill="#d8c4bd" fill-opacity="0.88" /></svg>
+  <rect x="14" y="14" width="1572" height="972" fill="none" stroke="#d8c4bd" stroke-opacity="0.3" stroke-width="1.5"/>
+  
 </svg>

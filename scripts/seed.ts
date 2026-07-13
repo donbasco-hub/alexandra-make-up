@@ -138,12 +138,10 @@ async function seed() {
     _type: "contactInfo",
     businessName: "Alexandra Make Up Studio",
     city: "Râmnicu Vâlcea",
-    phone: "+40 7XX XXX XXX",
-    whatsapp: "407xxxxxxxx",
-    email: "contact@alexandramakeup.ro",
-    instagramHandle: "@alexandramakeup",
-    instagramUrl: "https://www.instagram.com/alexandramakeup",
-    address: "Râmnicu Vâlcea (adresă de completat)",
+    phone: "0771 673 761",
+    whatsapp: "0771 673 761",
+    // Email și Instagram nu sunt inventate — se completează manual din Sanity Studio.
+    address: "Regina Maria nr. 7, Spațiu Comercial, Râmnicu Vâlcea, Vâlcea",
     scheduleNote: "Doar pe bază de programare",
   });
 

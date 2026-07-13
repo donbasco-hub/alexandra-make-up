@@ -1,12 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 1000 1250">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#F7F3EE"/>
-      <stop offset="100%" stop-color="#E7DAD5"/>
-    </linearGradient>
-  </defs>
-  <rect width="1000" height="1250" fill="url(#g)"/>
-  <rect x="24" y="24" width="952" height="1202" fill="none" stroke="#B7A89A" stroke-width="1.5"/>
-  <text x="50%" y="46%" text-anchor="middle" font-family="Georgia, serif" font-size="38" fill="#211C19" letter-spacing="1">Portofoliu — Glam</text>
-  <text x="50%" y="54%" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#8F8073" letter-spacing="0.5">fotografie de înlocuit</text>
+  
+    <rect width="1000" height="1250" fill="#291b15"/>
+    <path d="M1000,0 L1000,1250 L400,1250 L660,0 Z" fill="#8a4128" opacity="0.92"/>
+    <circle cx="840" cy="200" r="240" fill="#e8a37c" opacity="0.4"/>
+  
+  <g fill="#f3ddca" opacity="0.4"><circle cx="45" cy="202" r="1.2" /><circle cx="630" cy="434" r="2.7" /><circle cx="712" cy="628" r="2.5" /><circle cx="709" cy="56" r="1.6" /><circle cx="36" cy="488" r="2.3" /><circle cx="112" cy="1194" r="1.9" /><circle cx="351" cy="196" r="1.1" /><circle cx="172" cy="515" r="2.4" /><circle cx="991" cy="172" r="1.2" /><circle cx="223" cy="936" r="1.9" /><circle cx="287" cy="830" r="1.6" /><circle cx="598" cy="373" r="1.0" /><circle cx="574" cy="87" r="2.7" /><circle cx="631" cy="493" r="2.0" /><circle cx="186" cy="861" r="1.6" /><circle cx="654" cy="462" r="2.1" /><circle cx="454" cy="1068" r="2.4" /><circle cx="2" cy="698" r="1.7" /><circle cx="714" cy="1124" r="2.3" /><circle cx="7" cy="366" r="1.5" /><circle cx="297" cy="196" r="1.8" /><circle cx="2" cy="1134" r="2.1" /><circle cx="538" cy="1201" r="1.4" /><circle cx="322" cy="918" r="2.2" /><circle cx="770" cy="806" r="1.8" /><circle cx="299" cy="135" r="2.6" /><circle cx="325" cy="677" r="1.8" /><circle cx="267" cy="452" r="1.9" /><circle cx="539" cy="1231" r="2.0" /><circle cx="558" cy="1035" r="2.6" /><circle cx="743" cy="384" r="1.1" /><circle cx="508" cy="1050" r="1.7" /><circle cx="270" cy="1054" r="1.7" /><circle cx="448" cy="916" r="1.6" /><circle cx="456" cy="1156" r="2.4" /><circle cx="712" cy="1047" r="1.1" /><circle cx="632" cy="1108" r="2.1" /><circle cx="633" cy="611" r="2.6" /><circle cx="132" cy="77" r="1.4" /><circle cx="545" cy="25" r="1.2" /><circle cx="290" cy="978" r="2.7" /><circle cx="782" cy="955" r="1.2" /><circle cx="438" cy="478" r="1.1" /><circle cx="675" cy="68" r="1.4" /><circle cx="910" cy="245" r="1.0" /><circle cx="560" cy="280" r="2.4" /></g>
+  <svg x="0.0" y="225.0" width="1000.0" height="687.5" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+    <path d="M-10 32 C25 8 55 52 110 28" stroke="#e8a37c" stroke-width="11" fill="none" stroke-linecap="round" opacity="0.85" />
+    <path d="M-10 64 C30 82 60 40 110 70" stroke="#f3ddca" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.5" />
+    <circle cx="80" cy="14" r="6" fill="#f3ddca" opacity="0.65" />
+  </svg>
+  <rect x="14" y="14" width="972" height="1222" fill="none" stroke="#f3ddca" stroke-opacity="0.3" stroke-width="1.5"/>
+  
 </svg>

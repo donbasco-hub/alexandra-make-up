@@ -137,6 +137,8 @@ export interface HomepageView {
   heroSubtitle?: string;
   heroImage?: DisplayImage;
   heroVideoUrl?: string;
+  heroEditionCode?: string;
+  heroMicrotext?: string;
   heroPrimaryCta: CtaButtonView;
   heroSecondaryCta: CtaButtonView;
   introTitle?: string;
@@ -147,6 +149,11 @@ export interface HomepageView {
   editorialTitle: string;
   editorialText?: unknown[];
   editorialImage?: DisplayImage;
+  bridalSceneTitle?: string;
+  bridalSceneTagline?: string;
+  occasionSceneTitle?: string;
+  occasionSceneTagline?: string;
+  detailGallery: DisplayImage[];
   coursesTitle: string;
   coursesIntro?: string;
   galleryTitle: string;
@@ -182,13 +189,15 @@ export interface ContactInfoView {
   city: string;
   phone: string;
   whatsapp: string;
-  email: string;
+  /** Optional on purpose: we never invent a business email — stays unset until a real one is supplied in Sanity. */
+  email?: string;
   instagramHandle?: string;
   instagramUrl?: string;
   address: string;
   googleMapsUrl?: string;
   mapLatitude?: number;
   mapLongitude?: number;
+  locationImage?: DisplayImage;
   scheduleNote?: string;
   isPlaceholder: boolean;
 }

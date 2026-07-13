@@ -1,5 +1,7 @@
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { demoContactInfo } from "@/lib/demo-data";
+import { toDisplayImage } from "@/lib/images";
+import { mapsSearchHref } from "@/lib/utils";
 import type { ContactInfo } from "@/types/sanity";
 import type { ContactInfoView } from "@/types/content";
 
@@ -7,7 +9,7 @@ export async function getContactInfo(): Promise<ContactInfoView> {
   const data = await sanityFetch<ContactInfo>({
     query: `*[_type == "contactInfo"][0]{
       businessName, city, phone, whatsapp, email, instagramHandle, instagramUrl,
-      address, googleMapsUrl, mapLatitude, mapLongitude, scheduleNote
+      address, googleMapsUrl, mapLatitude, mapLongitude, locationImage, scheduleNote
     }`,
     tags: ["contactInfo"],
   });
@@ -16,18 +18,20 @@ export async function getContactInfo(): Promise<ContactInfoView> {
     (data.phone ?? "").includes("XXX") ||
     (data.whatsapp ?? "").includes("xxx") ||
     (data.address ?? "").includes("de completat");
+  const address = data.address || demoContactInfo.address;
   return {
     businessName: data.businessName || demoContactInfo.businessName,
     city: data.city || demoContactInfo.city,
     phone: data.phone || demoContactInfo.phone,
     whatsapp: data.whatsapp || demoContactInfo.whatsapp,
-    email: data.email || demoContactInfo.email,
+    email: data.email || undefined,
     instagramHandle: data.instagramHandle,
     instagramUrl: data.instagramUrl,
-    address: data.address || demoContactInfo.address,
-    googleMapsUrl: data.googleMapsUrl,
+    address,
+    googleMapsUrl: data.googleMapsUrl || mapsSearchHref(address),
     mapLatitude: data.mapLatitude,
     mapLongitude: data.mapLongitude,
+    locationImage: data.locationImage ? toDisplayImage(data.locationImage) : demoContactInfo.locationImage,
     scheduleNote: data.scheduleNote || demoContactInfo.scheduleNote,
     isPlaceholder: looksLikePlaceholder,
   };

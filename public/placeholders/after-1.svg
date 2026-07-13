@@ -1,12 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1333" viewBox="0 0 1000 1333">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#F7F3EE"/>
-      <stop offset="100%" stop-color="#E7DAD5"/>
-    </linearGradient>
-  </defs>
-  <rect width="1000" height="1333" fill="url(#g)"/>
-  <rect x="24" y="24" width="952" height="1285" fill="none" stroke="#B7A89A" stroke-width="1.5"/>
-  <text x="50%" y="46%" text-anchor="middle" font-family="Georgia, serif" font-size="38" fill="#211C19" letter-spacing="1">DUPĂ</text>
-  <text x="50%" y="54%" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#8F8073" letter-spacing="0.5">fotografie de înlocuit</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 1000 1250">
+  
+    <rect width="1000" height="1250" fill="#291b15"/>
+    <path d="M1000,0 L1000,1250 L400,1250 L660,0 Z" fill="#8a4128" opacity="0.92"/>
+    <circle cx="840" cy="200" r="240" fill="#e8a37c" opacity="0.4"/>
+  
+  <g fill="#f3ddca" opacity="0.4"><circle cx="481" cy="318" r="2.3" /><circle cx="371" cy="515" r="1.4" /><circle cx="759" cy="675" r="2.4" /><circle cx="61" cy="68" r="2.6" /><circle cx="694" cy="465" r="2.7" /><circle cx="75" cy="1136" r="1.6" /><circle cx="620" cy="104" r="1.9" /><circle cx="746" cy="388" r="2.6" /><circle cx="870" cy="10" r="2.6" /><circle cx="409" cy="740" r="2.6" /><circle cx="778" cy="598" r="1.6" /><circle cx="395" cy="107" r="2.2" /><circle cx="676" cy="1036" r="1.4" /><circle cx="39" cy="157" r="1.9" /><circle cx="899" cy="491" r="2.6" /><circle cx="673" cy="57" r="2.5" /><circle cx="778" cy="628" r="2.2" /><circle cx="632" cy="223" r="2.6" /><circle cx="649" cy="615" r="2.6" /><circle cx="247" cy="1072" r="1.1" /><circle cx="844" cy="868" r="2.5" /><circle cx="854" cy="521" r="2.2" /><circle cx="696" cy="553" r="2.6" /><circle cx="785" cy="236" r="1.0" /><circle cx="538" cy="89" r="1.7" /><circle cx="373" cy="633" r="1.9" /><circle cx="705" cy="1140" r="2.2" /><circle cx="952" cy="880" r="1.7" /><circle cx="530" cy="375" r="1.1" /><circle cx="855" cy="144" r="1.1" /><circle cx="345" cy="709" r="2.6" /><circle cx="415" cy="90" r="2.6" /><circle cx="484" cy="59" r="1.8" /><circle cx="966" cy="1136" r="1.1" /><circle cx="280" cy="92" r="1.2" /><circle cx="841" cy="1198" r="1.1" /><circle cx="67" cy="1224" r="1.5" /><circle cx="374" cy="693" r="1.3" /><circle cx="179" cy="123" r="1.3" /><circle cx="897" cy="37" r="2.2" /><circle cx="947" cy="955" r="1.2" /><circle cx="745" cy="897" r="0.9" /><circle cx="707" cy="386" r="2.0" /><circle cx="250" cy="1191" r="1.6" /><circle cx="790" cy="83" r="2.3" /><circle cx="745" cy="84" r="1.3" /></g>
+  <svg x="240.0" y="200.0" width="560.0" height="700.0" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><path d="M35 20 C48 15 65 17 73 29 C79 37 76 44 82 48 C86 51 86 55 80 57 C76 59 74 62 76 66 C77 69 74 72 68 73 C63 74 60 77 61 81 C62 85 58 89 52 90 C44 91 27 89 20 78 C13 67 15 51 20 41 C22 35 20 26 35 20 Z" fill="#f3ddca" fill-opacity="0.88" /></svg>
+  <rect x="14" y="14" width="972" height="1222" fill="none" stroke="#f3ddca" stroke-opacity="0.3" stroke-width="1.5"/>
+  
 </svg>

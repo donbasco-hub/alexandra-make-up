@@ -15,12 +15,27 @@ const styles: Record<CourseStatus, string> = {
   indisponibil: "bg-transparent text-taupe-dark border-taupe/30",
 };
 
-export function StatusBadge({ status, className }: { status: CourseStatus; className?: string }) {
+const darkStyles: Record<CourseStatus, string> = {
+  disponibil: "bg-rose/20 text-rose-light border-rose/40",
+  grupa_completa: "bg-bone/10 text-bone-dim border-bone/20",
+  in_pregatire: "bg-bone/5 text-bone-dim border-bone/20",
+  indisponibil: "bg-transparent text-bone-dim border-bone/20",
+};
+
+export function StatusBadge({
+  status,
+  tone = "light",
+  className,
+}: {
+  status: CourseStatus;
+  tone?: "light" | "dark";
+  className?: string;
+}) {
   return (
     <span
       className={cn(
         "inline-flex items-center border px-3 py-1 text-xs tracking-wide uppercase",
-        styles[status],
+        tone === "dark" ? darkStyles[status] : styles[status],
         className,
       )}
     >

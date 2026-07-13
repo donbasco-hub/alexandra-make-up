@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-const STORAGE_KEY = "amu-cookie-consent";
+import { COOKIE_CONSENT_STORAGE_KEY as STORAGE_KEY } from "@/lib/consent";
 
 type Consent = "accepted" | "rejected";
 
