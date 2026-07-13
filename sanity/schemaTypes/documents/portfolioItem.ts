@@ -89,10 +89,27 @@ export const portfolioItem = defineType({
       initialValue: true,
     }),
     defineField({
+      name: "orientation",
+      title: "Orientare recomandată",
+      type: "string",
+      group: "content",
+      options: {
+        list: [
+          { title: "Verticală (portret)", value: "portret" },
+          { title: "Orizontală (peisaj)", value: "peisaj" },
+          { title: "Pătrată", value: "patrata" },
+        ],
+        layout: "radio",
+      },
+      initialValue: "portret",
+      description: "Ajută la alegerea unei fotografii cu încadrarea potrivită pentru portofoliu.",
+    }),
+    defineField({
       name: "mainImage",
       title: "Fotografie principală",
       type: "figure",
       group: "media",
+      description: "Recomandat: minimum 1200×1500 px pentru orientare verticală.",
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -101,13 +118,16 @@ export const portfolioItem = defineType({
       type: "file",
       group: "media",
       options: { accept: "video/mp4" },
+      description:
+        "Video recomandat: MP4 H.264, sub 15 secunde, fără sunet. Fotografia principală este folosită automat ca poster.",
     }),
     defineField({
       name: "additionalImages",
-      title: "Fotografii suplimentare",
+      title: "Galerie suplimentară",
       type: "array",
       group: "media",
       of: [defineArrayMember({ type: "figure" })],
+      description: "Poți schimba ordinea trăgând fotografiile de mânerul din stânga fiecăreia.",
     }),
   ],
   orderings: [
@@ -117,14 +137,22 @@ export const portfolioItem = defineType({
   preview: {
     select: {
       title: "title",
-      subtitle: "category.title",
+      category: "category.title",
       media: "mainImage.image",
       active: "active",
+      featured: "featured",
+      order: "order",
     },
-    prepare({ title, subtitle, media, active }) {
+    prepare({ title, category, media, active, featured, order }) {
+      const bits = [
+        category,
+        active === false ? "inactivă" : "activă",
+        featured ? "evidențiată" : null,
+        `#${order ?? 0}`,
+      ].filter(Boolean);
       return {
-        title: active === false ? `${title} (inactiv)` : title,
-        subtitle,
+        title: active === false ? `${title} (inactivă)` : title,
+        subtitle: bits.join(" · "),
         media,
       };
     },

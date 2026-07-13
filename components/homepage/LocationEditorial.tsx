@@ -73,10 +73,7 @@ export function LocationEditorial({ contact }: { contact: ContactInfoView }) {
 
           <Reveal delay={0.26} className="mt-6 flex flex-col gap-1 text-sm">
             <a
-              href={whatsappHref(
-                contact.whatsapp,
-                "Bună, Alexandra! Am văzut site-ul și doresc informații despre o programare.",
-              )}
+              href={whatsappHref(contact.whatsapp, contact.whatsappMessage)}
               onClick={() => trackWithConsent("whatsapp_click", { source: "homepage_location" })}
               className="text-espresso hover:text-champagne-dark w-fit transition-colors"
             >

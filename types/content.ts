@@ -139,6 +139,7 @@ export interface ProcessStepView {
 
 export interface BeforeAfterPairView {
   label?: string;
+  description?: string;
   before: DisplayImage;
   after: DisplayImage;
 }
@@ -158,8 +159,11 @@ export interface HomepageView {
   heroTitle: string;
   heroSubtitle?: string;
   heroImage?: DisplayImage;
+  heroImageMobile?: DisplayImage;
   heroVideoUrl?: string;
   heroVideoMobileUrl?: string;
+  heroVideoEnabled: boolean;
+  heroTextPosition: "bottom" | "center";
   heroOverlay: "light" | "medium" | "dark";
   heroEditionCode?: string;
   heroMicrotext?: string;
@@ -223,11 +227,15 @@ export interface ContactInfoView {
   city: string;
   phone: string;
   whatsapp: string;
+  whatsappMessage: string;
   /** Optional on purpose: we never invent a business email — stays unset until a real one is supplied in Sanity. */
   email?: string;
   instagramHandle?: string;
   instagramUrl?: string;
+  facebookUrl?: string;
+  tiktokUrl?: string;
   address: string;
+  county?: string;
   googleMapsUrl?: string;
   mapLatitude?: number;
   mapLongitude?: number;

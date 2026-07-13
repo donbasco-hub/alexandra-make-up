@@ -159,6 +159,7 @@ export interface ProcessStep {
 
 export interface BeforeAfterPair {
   label?: string;
+  description?: string;
   before: Figure;
   after: Figure;
 }
@@ -178,8 +179,11 @@ export interface Homepage {
   heroTitle: string;
   heroSubtitle?: string;
   heroImage?: Figure;
+  heroImageMobile?: Figure;
   heroVideo?: { asset?: { url?: string } };
   heroVideoMobile?: { asset?: { url?: string } };
+  heroVideoEnabled?: boolean;
+  heroTextPosition?: "bottom" | "center";
   heroOverlay?: "light" | "medium" | "dark";
   heroEditionCode?: string;
   heroMicrotext?: string;
@@ -243,10 +247,14 @@ export interface ContactInfo {
   city: string;
   phone: string;
   whatsapp: string;
+  whatsappMessage?: string;
   email?: string;
   instagramHandle?: string;
   instagramUrl?: string;
+  facebookUrl?: string;
+  tiktokUrl?: string;
   address: string;
+  county?: string;
   googleMapsUrl?: string;
   mapLatitude?: number;
   mapLongitude?: number;

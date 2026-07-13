@@ -3,10 +3,10 @@
 import { whatsappHref } from "@/lib/utils";
 import { trackWithConsent } from "@/lib/consent";
 
-export function WhatsAppButton({ whatsapp }: { whatsapp: string }) {
+export function WhatsAppButton({ whatsapp, message }: { whatsapp: string; message: string }) {
   return (
     <a
-      href={whatsappHref(whatsapp, "Bună, Alexandra! Am văzut site-ul și doresc informații despre o programare.")}
+      href={whatsappHref(whatsapp, message)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Scrie-ne pe WhatsApp"

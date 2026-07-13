@@ -66,6 +66,25 @@ export function Lightbox({ items, index, onClose, onNavigate }: LightboxProps) {
             />
           </div>
 
+          {item.additionalImages.length > 0 ? (
+            <div className="flex w-[min(80vw,700px)] gap-2 overflow-x-auto pb-1">
+              {item.additionalImages.map((image, i) => (
+                <div
+                  key={i}
+                  className="relative aspect-[4/5] w-16 shrink-0 overflow-hidden sm:w-20"
+                >
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    sizes="80px"
+                    className="object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          ) : null}
+
           <div className="text-pearl flex w-full items-center justify-between">
             <button
               type="button"

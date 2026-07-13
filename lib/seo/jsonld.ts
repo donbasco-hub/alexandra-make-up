@@ -13,6 +13,7 @@ export function organizationJsonLd(contact: ContactInfoView) {
       "@type": "PostalAddress",
       addressLocality: contact.city,
       streetAddress: contact.address,
+      ...(contact.county ? { addressRegion: contact.county } : {}),
       addressCountry: "RO",
     },
     ...(contact.mapLatitude && contact.mapLongitude
@@ -24,7 +25,13 @@ export function organizationJsonLd(contact: ContactInfoView) {
           },
         }
       : {}),
-    ...(contact.instagramUrl ? { sameAs: [contact.instagramUrl] } : {}),
+    ...(contact.instagramUrl || contact.facebookUrl || contact.tiktokUrl
+      ? {
+          sameAs: [contact.instagramUrl, contact.facebookUrl, contact.tiktokUrl].filter(
+            (url): url is string => Boolean(url),
+          ),
+        }
+      : {}),
   };
 }
 

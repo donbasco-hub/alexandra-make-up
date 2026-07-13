@@ -16,6 +16,7 @@ import type {
 } from "@/types/sanity";
 import type {
   AboutPageView,
+  CourseStatus,
   CourseView,
   FaqView,
   FooterView,
@@ -29,6 +30,20 @@ import type {
   SiteSettingsView,
   TestimonialView,
 } from "@/types/content";
+
+/** Adapts the enrollment CTA to the course's status when Alexandra hasn't set a custom label. */
+function defaultCourseCtaLabel(status: CourseStatus): string {
+  switch (status) {
+    case "grupa_completa":
+      return "Intră pe lista de așteptare";
+    case "in_pregatire":
+      return "Anunță-mă la lansare";
+    case "indisponibil":
+      return "Indisponibil momentan";
+    default:
+      return "Solicită înscrierea";
+  }
+}
 
 export function mapSeo(seo: Seo | undefined): SeoView | undefined {
   if (!seo) return undefined;
@@ -102,7 +117,7 @@ export function mapCourse(c: Course): CourseView {
     availableSeats: c.availableSeats,
     nextStartDate: c.nextStartDate,
     status: c.status,
-    ctaLabel: c.ctaLabel ?? "Solicită înscrierea",
+    ctaLabel: c.ctaLabel ?? defaultCourseCtaLabel(c.status),
     featured: Boolean(c.featured),
     testimonial: c.testimonial ? mapTestimonial(c.testimonial) : undefined,
     mainImage: toDisplayImage(c.mainImage),
@@ -162,8 +177,11 @@ export function mapHomepage(h: Homepage): HomepageView {
     heroTitle: h.heroTitle,
     heroSubtitle: h.heroSubtitle,
     heroImage: h.heroImage ? toDisplayImage(h.heroImage) : undefined,
+    heroImageMobile: h.heroImageMobile ? toDisplayImage(h.heroImageMobile) : undefined,
     heroVideoUrl: h.heroVideo?.asset?.url,
     heroVideoMobileUrl: h.heroVideoMobile?.asset?.url,
+    heroVideoEnabled: h.heroVideoEnabled ?? true,
+    heroTextPosition: h.heroTextPosition ?? "bottom",
     heroOverlay: h.heroOverlay ?? "medium",
     heroEditionCode: h.heroEditionCode,
     heroMicrotext: h.heroMicrotext,
@@ -201,6 +219,7 @@ export function mapHomepage(h: Homepage): HomepageView {
     beforeAfterIntro: h.beforeAfterIntro,
     beforeAfterPairs: (h.beforeAfterPairs ?? []).map((pair) => ({
       label: pair.label,
+      description: pair.description,
       before: toDisplayImage(pair.before),
       after: toDisplayImage(pair.after),
     })),

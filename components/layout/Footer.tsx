@@ -35,7 +35,7 @@ export function Footer({
               </a>
             </li>
             <li>
-              <a href={whatsappHref(contact.whatsapp)} className="hover:text-espresso">
+              <a href={whatsappHref(contact.whatsapp, contact.whatsappMessage)} className="hover:text-espresso">
                 WhatsApp
               </a>
             </li>
@@ -55,6 +55,30 @@ export function Footer({
                   className="hover:text-espresso"
                 >
                   {contact.instagramHandle ?? "Instagram"}
+                </a>
+              </li>
+            ) : null}
+            {contact.facebookUrl ? (
+              <li>
+                <a
+                  href={contact.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-espresso"
+                >
+                  Facebook
+                </a>
+              </li>
+            ) : null}
+            {contact.tiktokUrl ? (
+              <li>
+                <a
+                  href={contact.tiktokUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-espresso"
+                >
+                  TikTok
                 </a>
               </li>
             ) : null}

@@ -70,7 +70,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           {children}
         </main>
         <Footer footer={footer} contact={contact} siteSettings={siteSettings} />
-        {siteSettings.showWhatsappButton ? <WhatsAppButton whatsapp={contact.whatsapp} /> : null}
+        {siteSettings.showWhatsappButton ? (
+          <WhatsAppButton whatsapp={contact.whatsapp} message={contact.whatsappMessage} />
+        ) : null}
         {siteSettings.showCookieBanner ? (
           <CookieConsent analyticsEnabled={siteSettings.analyticsEnabled} />
         ) : null}

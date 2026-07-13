@@ -11,8 +11,9 @@ export async function getHomepage(): Promise<HomepageView> {
     query: `*[_type == "homepage"][0]{
       showManifest, showFace, showBridal, showOccasion, showBeforeAfter, showBeautyMotion,
       showAcademy, showPortfolio, showArtist, showFinalCta, showLocation,
-      heroTitle, heroSubtitle, heroImage,
-      heroVideo{ asset->{ url } }, heroVideoMobile{ asset->{ url } }, heroOverlay,
+      heroTitle, heroSubtitle, heroImage, heroImageMobile,
+      heroVideo{ asset->{ url } }, heroVideoMobile{ asset->{ url } },
+      heroVideoEnabled, heroTextPosition, heroOverlay,
       heroEditionCode, heroMicrotext,
       heroPrimaryCta, heroSecondaryCta,
       introTitle, introText, introImage,

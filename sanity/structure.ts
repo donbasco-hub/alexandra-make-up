@@ -1,6 +1,19 @@
 import { icons } from "@sanity/icons";
 import type { StructureResolver } from "sanity/structure";
 
+import { StartPane } from "./components/StartPane";
+
+const RECENT_TYPES = [
+  "homepage",
+  "service",
+  "course",
+  "portfolioItem",
+  "aboutPage",
+  "contactInfo",
+  "testimonial",
+  "faq",
+];
+
 type IconComponent = (typeof icons)[keyof typeof icons];
 
 const singleton = (
@@ -28,6 +41,27 @@ export const structure: StructureResolver = (S) =>
   S.list()
     .title("Alexandra Make Up — Panou de administrare")
     .items([
+      S.listItem()
+        .id("start")
+        .title("Start aici")
+        .icon(icons.dashboard)
+        .child(S.component(StartPane).id("start-pane").title("Start aici")),
+
+      S.listItem()
+        .id("recent")
+        .title("Modificări recente")
+        .icon(icons.refresh)
+        .child(
+          S.documentList()
+            .id("recent-docs")
+            .title("Modificări recente")
+            .filter("_type in $types")
+            .params({ types: RECENT_TYPES })
+            .defaultOrdering([{ field: "_updatedAt", direction: "desc" }]),
+        ),
+
+      S.divider(),
+
       singleton(S, "homepage", "Pagina principală", icons.home),
       S.divider(),
 

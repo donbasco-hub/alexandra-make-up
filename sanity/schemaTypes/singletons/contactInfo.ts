@@ -46,6 +46,16 @@ export const contactInfo = defineType({
       initialValue: "0771 673 761",
     }),
     defineField({
+      name: "whatsappMessage",
+      title: "Mesaj predefinit WhatsApp",
+      type: "text",
+      rows: 2,
+      group: "general",
+      description:
+        "Textul care apare automat, precompletat, în conversația de WhatsApp când cineva apasă butonul de pe site.",
+      initialValue: "Bună, Alexandra! Am văzut site-ul și doresc informații despre o programare.",
+    }),
+    defineField({
       name: "email",
       title: "Email",
       type: "string",
@@ -68,12 +78,34 @@ export const contactInfo = defineType({
       description: "Necompletat implicit — linkul Instagram nu va apărea pe site până nu este introdus aici.",
     }),
     defineField({
+      name: "facebookUrl",
+      title: "Link Facebook",
+      type: "url",
+      group: "general",
+      description: "Necompletat implicit — nu inventăm un cont Facebook. Adaugă-l când este disponibil.",
+    }),
+    defineField({
+      name: "tiktokUrl",
+      title: "Link TikTok",
+      type: "url",
+      group: "general",
+      description: "Necompletat implicit — nu inventăm un cont TikTok. Adaugă-l când este disponibil.",
+    }),
+    defineField({
       name: "address",
       title: "Adresă completă",
       type: "string",
       group: "location",
       description: "Adresa reală a studioului.",
       initialValue: "Regina Maria nr. 7, Spațiu Comercial, Râmnicu Vâlcea, Vâlcea",
+    }),
+    defineField({
+      name: "county",
+      title: "Județ",
+      type: "string",
+      group: "location",
+      description: "Județul studioului — folosit în datele structurate (JSON-LD) și în footer.",
+      initialValue: "Vâlcea",
     }),
     defineField({
       name: "googleMapsUrl",

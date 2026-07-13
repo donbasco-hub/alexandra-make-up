@@ -19,6 +19,11 @@ export function BeforeAfterEditorial({ homepage }: { homepage: HomepageView }) {
               {homepage.beforeAfterIntro}
             </p>
           ) : null}
+          {pair.description ? (
+            <p className="text-espresso-soft/85 mt-4 max-w-sm text-sm leading-relaxed">
+              {pair.description}
+            </p>
+          ) : null}
           <p className="text-taupe-dark mt-6 text-xs tracking-wide uppercase">
             Trage cursorul pentru a compara
           </p>

@@ -7,99 +7,143 @@ export const homepage = defineType({
   type: "document",
   icon: icons.home,
   groups: [
-    { name: "vizibilitate", title: "Vizibilitate secțiuni", default: true },
-    { name: "hero", title: "Hero" },
+    { name: "vizibilitate", title: "Homepage Manager", default: true },
+    { name: "hero-continut", title: "Hero — Conținut" },
+    { name: "hero-desktop", title: "Hero — Media desktop" },
+    { name: "hero-mobil", title: "Hero — Media mobil" },
+    { name: "hero-aspect", title: "Hero — Aspect" },
     { name: "sections", title: "Secțiuni" },
     { name: "beforeAfter", title: "Înainte / după" },
     { name: "seo", title: "SEO" },
   ],
   fields: [
-    // VIZIBILITATE SECȚIUNI — pentru a ascunde/afișa o secțiune fără să ștergi conținutul.
+    // HOMEPAGE MANAGER — ordinea reală în care apar scenele pe site. Ordinea cinematică este
+    // fixă (nu se poate reordona liber din Studio) ca să nu se poată strica firul narativ al
+    // homepage-ului din greșeală — fiecare scenă poate fi doar arătată sau ascunsă.
+    defineField({
+      name: "homepageManagerInfo",
+      title: "01 · Hero",
+      type: "string",
+      group: "vizibilitate",
+      readOnly: true,
+      description:
+        "Prima scenă a site-ului — întotdeauna vizibilă (fără ea, homepage-ul ar rămâne fără început). Se editează în tab-urile „Hero — ...” de mai sus.",
+      initialValue: "Hero este întotdeauna activ — nu poate fi ascuns.",
+    }),
     defineField({
       name: "showManifest",
-      title: "Arată secțiunea „Manifest”",
+      title: "02 · Manifest",
       type: "boolean",
       group: "vizibilitate",
       initialValue: true,
+      description: "Afirmația scurtă de brand, pe fundal închis, imediat după Hero.",
     }),
     defineField({
       name: "showFace",
-      title: "Arată secțiunea „The Face” (close-up)",
+      title: "03 · The Face",
       type: "boolean",
       group: "vizibilitate",
       initialValue: true,
+      description: "Close-up full-bleed cu titlu mare suprapus — scena de impact vizual.",
+      validation: (rule) =>
+        rule.custom((value, context) => {
+          const doc = context.document as { editorialImage?: unknown } | undefined;
+          if (value !== false && !doc?.editorialImage) {
+            return "Această secțiune este activă, dar nu are fotografie (tab „Secțiuni” → „Fotografie close-up”). Adaugă o fotografie sau dezactiveaz-o.";
+          }
+          return true;
+        }),
     }),
     defineField({
       name: "showBridal",
-      title: "Arată secțiunea „Bridal”",
+      title: "04 · Bridal",
       type: "boolean",
       group: "vizibilitate",
       initialValue: true,
+      description:
+        "Serviciul „Machiaj de mireasă” — titlul, descrierea, prețul și fotografia vin din Servicii, nu se editează aici.",
     }),
     defineField({
       name: "showOccasion",
-      title: "Arată secțiunea „Occasion”",
+      title: "05 · Occasion",
       type: "boolean",
       group: "vizibilitate",
       initialValue: true,
+      description:
+        "Serviciul „Machiaj de ocazie” — titlul, descrierea, prețul și fotografia vin din Servicii, nu se editează aici.",
     }),
     defineField({
       name: "showBeforeAfter",
-      title: "Arată secțiunea „Înainte și după”",
+      title: "06 · Înainte și după",
       type: "boolean",
       group: "vizibilitate",
       initialValue: true,
+      description: "Comparatorul cu fotografii „înainte” și „după” (tab „Înainte / după”).",
     }),
     defineField({
       name: "showBeautyMotion",
-      title: "Arată secțiunea „Beauty Motion”",
+      title: "07 · Beauty Motion",
       type: "boolean",
       group: "vizibilitate",
       initialValue: true,
+      description: "Banda cu detalii (ochi, buze, pensule) din tab-ul „Secțiuni”.",
+      validation: (rule) =>
+        rule.custom((value, context) => {
+          const doc = context.document as { detailGallery?: unknown[] } | undefined;
+          if (value !== false && !(doc?.detailGallery && doc.detailGallery.length > 0)) {
+            return "Această secțiune este activă, dar galeria de detalii este goală — nu va apărea nimic pe site. Adaugă cel puțin o fotografie (tab „Secțiuni” → „Galerie detalii”) sau dezactiveaz-o.";
+          }
+          return true;
+        }),
     }),
     defineField({
       name: "showAcademy",
-      title: "Arată secțiunea „Academy” (cursuri)",
+      title: "08 · Academy",
       type: "boolean",
       group: "vizibilitate",
       initialValue: true,
+      description: "Cursurile — implicit primele 3 active, sau cele alese manual mai jos.",
     }),
     defineField({
       name: "showPortfolio",
-      title: "Arată secțiunea „Portofoliu”",
+      title: "09 · Portofoliu",
       type: "boolean",
       group: "vizibilitate",
       initialValue: true,
+      description:
+        "Lucrările evidențiate din Portofoliu, sau cele alese manual mai jos.",
     }),
     defineField({
       name: "showArtist",
-      title: "Arată secțiunea „Alexandra”",
+      title: "10 · Alexandra",
       type: "boolean",
       group: "vizibilitate",
       initialValue: true,
+      description: "Portretul și citatul Alexandrei — conținutul vine din meniul „Alexandra”.",
     }),
     defineField({
       name: "showFinalCta",
-      title: "Arată secțiunea finală de programare",
+      title: "11 · Final CTA (Programare)",
       type: "boolean",
       group: "vizibilitate",
       initialValue: true,
+      description: "Ultima scenă, cu îndemnul final la programare.",
     }),
     defineField({
       name: "showLocation",
-      title: "Arată secțiunea de locație",
+      title: "12 · Locație",
       type: "boolean",
       group: "vizibilitate",
       initialValue: true,
       description: "Adresa, telefonul și harta se editează din „Studio și locație”.",
     }),
 
-    // HERO
+    // HERO — CONȚINUT
     defineField({
       name: "heroTitle",
       title: "Titlu principal (hero)",
       type: "string",
-      group: "hero",
+      group: "hero-continut",
       initialValue: "Frumusețea ta, pusă în valoare cu precizie.",
       validation: (rule) => rule.required(),
     }),
@@ -108,40 +152,117 @@ export const homepage = defineType({
       title: "Subtitlu (hero)",
       type: "text",
       rows: 2,
-      group: "hero",
+      group: "hero-continut",
       initialValue:
         "Machiaj profesional și cursuri de make-up într-un studio dedicat eleganței, tehnicii și încrederii în sine.",
     }),
     defineField({
+      name: "heroMicrotext",
+      title: "Microtext hero",
+      type: "string",
+      group: "hero-continut",
+      description: "Text mic, discret, sub butoane — ex: „Beauty, technique, presence.”",
+      initialValue: "Beauty, technique, presence.",
+    }),
+    defineField({
+      name: "heroEditionCode",
+      title: "Cod de ediție / campanie",
+      type: "string",
+      group: "hero-continut",
+      description: "Detaliu editorial mic, ex: „AM / 01”.",
+      initialValue: "AM / 01",
+    }),
+    defineField({
+      name: "heroPrimaryCta",
+      title: "Buton principal (text + link)",
+      type: "ctaButton",
+      group: "hero-continut",
+      initialValue: { label: "Rezervă experiența", href: "/programare", style: "primary" },
+    }),
+    defineField({
+      name: "heroSecondaryCta",
+      title: "Buton secundar (text + link)",
+      type: "ctaButton",
+      group: "hero-continut",
+      initialValue: { label: "Descoperă Academy", href: "/cursuri", style: "secondary" },
+    }),
+
+    // HERO — MEDIA DESKTOP
+    defineField({
       name: "heroImage",
-      title: "Fotografie hero",
+      title: "Imagine fallback desktop",
       type: "figure",
-      group: "hero",
-      description: "Fotografie editorială, de preferat verticală, calitate mare.",
+      group: "hero-desktop",
+      description:
+        "Fotografie editorială orizontală sau verticală, calitate mare (minimum 1920×1080 px). Apare dacă nu există video, și este folosită automat ca poster cât timp videoclipul se încarcă. Include text alternativ și poți alege focal point-ul (hotspot) direct pe fotografie.",
+      validation: (rule) =>
+        rule.custom((value, context) => {
+          const doc = context.document as { heroVideo?: unknown } | undefined;
+          if (!value && !doc?.heroVideo) {
+            return "Hero este întotdeauna vizibil pe site — adaugă cel puțin o fotografie sau un video, altfel prima scenă rămâne goală.";
+          }
+          return true;
+        }),
     }),
     defineField({
       name: "heroVideo",
-      title: "Video hero — desktop (opțional, MP4)",
+      title: "Video desktop (opțional)",
       type: "file",
-      group: "hero",
+      group: "hero-desktop",
       options: { accept: "video/mp4" },
       description:
-        "Dacă este completat, videoclipul înlocuiește fotografia pe ecrane mari. Fără sunet, fișier optimizat.",
+        "Video recomandat: MP4 H.264, 8–15 secunde, fără sunet, maximum recomandat 15 MB. Dacă este completat, înlocuiește fotografia pe ecrane mari (poate fi dezactivat temporar din tab-ul „Aspect”, fără să ștergi fișierul).",
+    }),
+
+    // HERO — MEDIA MOBIL
+    defineField({
+      name: "heroImageMobile",
+      title: "Imagine fallback mobil (opțional)",
+      type: "figure",
+      group: "hero-mobil",
+      description:
+        "Imagine recomandată pentru telefon: verticală, minimum 1080×1600 px. Dacă lipsește, se folosește automat imaginea de desktop.",
     }),
     defineField({
       name: "heroVideoMobile",
-      title: "Video hero — mobil (opțional, MP4)",
+      title: "Video mobil (opțional)",
       type: "file",
-      group: "hero",
+      group: "hero-mobil",
       options: { accept: "video/mp4" },
       description:
-        "Opțional. Dacă lipsește, pe mobil se folosește tot videoclipul desktop (sau fotografia, dacă niciun video nu este încărcat). Recomandat: fișier mai mic, potrivit pentru date mobile.",
+        "Opțional — un fișier mai mic, potrivit pentru date mobile. Dacă lipsește, pe telefon se folosește tot videoclipul de desktop (sau fotografia, dacă niciun video nu este încărcat).",
+    }),
+
+    // HERO — ASPECT
+    defineField({
+      name: "heroVideoEnabled",
+      title: "Redă videoclipul (dacă există)",
+      type: "boolean",
+      group: "hero-aspect",
+      initialValue: true,
+      description:
+        "Comutator de siguranță: dezactivează temporar redarea video (site-ul arată automat fotografia) fără să ștergi fișierul video încărcat.",
+    }),
+    defineField({
+      name: "heroTextPosition",
+      title: "Poziția textului",
+      type: "string",
+      group: "hero-aspect",
+      options: {
+        list: [
+          { title: "Jos (recomandat)", value: "bottom" },
+          { title: "Centru", value: "center" },
+        ],
+        layout: "radio",
+      },
+      initialValue: "bottom",
+      description: "Doar variante testate vizual — nu poate fi poziționat liber, ca să nu se suprapună peste imagine.",
     }),
     defineField({
       name: "heroOverlay",
       title: "Intensitate umbrire peste imagine/video",
       type: "string",
-      group: "hero",
+      group: "hero-aspect",
       options: {
         list: [
           { title: "Discretă", value: "light" },
@@ -152,36 +273,6 @@ export const homepage = defineType({
       },
       initialValue: "medium",
       description: "Controlează cât de lizibil este textul peste fotografie/video.",
-    }),
-    defineField({
-      name: "heroEditionCode",
-      title: "Cod de ediție / campanie",
-      type: "string",
-      group: "hero",
-      description: "Detaliu editorial mic, ex: „AM / 01”.",
-      initialValue: "AM / 01",
-    }),
-    defineField({
-      name: "heroMicrotext",
-      title: "Microtext hero",
-      type: "string",
-      group: "hero",
-      description: "Text mic, discret, sub butoane — ex: „Beauty, technique, presence.”",
-      initialValue: "Beauty, technique, presence.",
-    }),
-    defineField({
-      name: "heroPrimaryCta",
-      title: "Buton principal",
-      type: "ctaButton",
-      group: "hero",
-      initialValue: { label: "Rezervă experiența", href: "/programare", style: "primary" },
-    }),
-    defineField({
-      name: "heroSecondaryCta",
-      title: "Buton secundar",
-      type: "ctaButton",
-      group: "hero",
-      initialValue: { label: "Descoperă Academy", href: "/cursuri", style: "secondary" },
     }),
 
     // SECTIONS
@@ -428,26 +519,36 @@ export const homepage = defineType({
       title: "Perechi de fotografii",
       type: "array",
       group: "beforeAfter",
+      description:
+        "Pentru cel mai bun rezultat, folosește două fotografii cu aceeași poziție, lumină și încadrare — doar machiajul diferă.",
       of: [
         defineArrayMember({
           type: "object",
           name: "pair",
           fields: [
-            defineField({ name: "label", title: "Etichetă (opțional)", type: "string" }),
+            defineField({ name: "label", title: "Titlu (opțional)", type: "string" }),
+            defineField({
+              name: "description",
+              title: "Descriere scurtă (opțional)",
+              type: "text",
+              rows: 2,
+            }),
             defineField({
               name: "before",
               title: "Fotografie „înainte”",
               type: "figure",
+              description: "Obligatorie dacă adaugi această pereche — fără ea, perechea nu poate fi publicată.",
               validation: (r) => r.required(),
             }),
             defineField({
               name: "after",
               title: "Fotografie „după”",
               type: "figure",
+              description: "Obligatorie dacă adaugi această pereche — fără ea, perechea nu poate fi publicată.",
               validation: (r) => r.required(),
             }),
           ],
-          preview: { select: { title: "label", media: "after.image" } },
+          preview: { select: { title: "label", subtitle: "description", media: "after.image" } },
         }),
       ],
     }),

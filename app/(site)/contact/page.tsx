@@ -86,7 +86,7 @@ export default async function ContactPage() {
 
             <div className="mt-9 flex flex-wrap gap-4">
               <ButtonLink
-                href={whatsappHref(contact.whatsapp, "Bună! Aș dori mai multe detalii.")}
+                href={whatsappHref(contact.whatsapp, contact.whatsappMessage)}
                 external
               >
                 Scrie pe WhatsApp
