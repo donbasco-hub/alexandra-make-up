@@ -1,6 +1,19 @@
 import { icons } from "@sanity/icons";
 import type { StructureResolver } from "sanity/structure";
 
+import { StartPane } from "./components/StartPane";
+
+const RECENT_TYPES = [
+  "homepage",
+  "service",
+  "course",
+  "portfolioItem",
+  "aboutPage",
+  "contactInfo",
+  "testimonial",
+  "faq",
+];
+
 type IconComponent = (typeof icons)[keyof typeof icons];
 
 const singleton = (
@@ -10,10 +23,45 @@ const singleton = (
   icon?: IconComponent,
 ) => S.listItem().id(id).title(title).icon(icon).child(S.document().schemaType(id).documentId(id));
 
+/**
+ * Meniul Studio este organizat pe secțiuni de business, în limba română, ca
+ * un panou de administrare pentru o singură persoană fără experiență
+ * tehnică — nu pe denumiri tehnice de schemă. Ordinea urmează structura
+ * convenită: Pagina principală, Servicii, Cursuri, Portofoliu, Alexandra,
+ * Studio și locație, Testimoniale, Întrebări frecvente, Contact și
+ * WhatsApp, Meniu și footer, SEO, Setări generale.
+ *
+ * „Studio și locație” și „Contact și WhatsApp” deschid amândouă același
+ * document („contactInfo”) — este intenționat un singur formular, cu
+ * grupuri de câmpuri distincte (Locație / General / Program), nu două
+ * documente separate. Așa nu pot exista niciodată două locuri diferite
+ * unde se editează același număr de telefon sau aceeași adresă.
+ */
 export const structure: StructureResolver = (S) =>
   S.list()
-    .title("Alexandra Make Up — Conținut")
+    .title("Alexandra Make Up — Panou de administrare")
     .items([
+      S.listItem()
+        .id("start")
+        .title("Start aici")
+        .icon(icons.dashboard)
+        .child(S.component(StartPane).id("start-pane").title("Start aici")),
+
+      S.listItem()
+        .id("recent")
+        .title("Modificări recente")
+        .icon(icons.refresh)
+        .child(
+          S.documentList()
+            .id("recent-docs")
+            .title("Modificări recente")
+            .filter("_type in $types")
+            .params({ types: RECENT_TYPES })
+            .defaultOrdering([{ field: "_updatedAt", direction: "desc" }]),
+        ),
+
+      S.divider(),
+
       singleton(S, "homepage", "Pagina principală", icons.home),
       S.divider(),
 
@@ -60,13 +108,21 @@ export const structure: StructureResolver = (S) =>
             ]),
         ),
 
+      singleton(S, "aboutPage", "Alexandra", icons.user),
+
+      S.listItem()
+        .id("studio-locatie")
+        .title("Studio și locație")
+        .icon(icons.pin)
+        .child(
+          S.document().schemaType("contactInfo").documentId("contactInfo").title("Studio și locație"),
+        ),
+
       S.listItem()
         .id("testimonial")
         .title("Testimoniale")
         .icon(icons.comment)
         .child(S.documentTypeList("testimonial").title("Testimoniale")),
-
-      singleton(S, "aboutPage", "Despre Alexandra", icons.user),
 
       S.listItem()
         .id("faq")
@@ -75,8 +131,19 @@ export const structure: StructureResolver = (S) =>
         .child(S.documentTypeList("faq").title("Întrebări frecvente")),
 
       S.listItem()
+        .id("contact-whatsapp")
+        .title("Contact și WhatsApp")
+        .icon(icons.comment)
+        .child(
+          S.document()
+            .schemaType("contactInfo")
+            .documentId("contactInfo")
+            .title("Contact și WhatsApp"),
+        ),
+
+      S.listItem()
         .id("formSubmission")
-        .title("Programări și formulare")
+        .title("Cereri primite (programări și cursuri)")
         .icon(icons.envelope)
         .child(
           S.documentTypeList("formSubmission")
@@ -84,9 +151,22 @@ export const structure: StructureResolver = (S) =>
             .defaultOrdering([{ field: "submittedAt", direction: "desc" }]),
         ),
 
-      singleton(S, "contactInfo", "Date de contact", icons.pin),
-
       S.divider(),
+
+      S.listItem()
+        .id("meniu-footer")
+        .title("Meniu și footer")
+        .icon(icons.menu)
+        .child(
+          S.list()
+            .title("Meniu și footer")
+            .items([
+              singleton(S, "navigation", "Meniu de navigare", icons.menu),
+              singleton(S, "footer", "Subsol (Footer)", icons.edit),
+            ]),
+        ),
+
+      singleton(S, "seoDefaults", "SEO", icons.search),
 
       S.listItem()
         .id("settings-group")
@@ -97,14 +177,10 @@ export const structure: StructureResolver = (S) =>
             .title("Setări generale")
             .items([
               singleton(S, "siteSettings", "Setări site", icons.cog),
-              singleton(S, "navigation", "Meniu de navigare", icons.menu),
-              singleton(S, "footer", "Subsol (Footer)", icons.edit),
               S.listItem()
                 .id("legalPage")
                 .title("Pagini legale (GDPR)")
                 .child(S.documentTypeList("legalPage").title("Pagini legale")),
             ]),
         ),
-
-      singleton(S, "seoDefaults", "SEO", icons.search),
     ]);

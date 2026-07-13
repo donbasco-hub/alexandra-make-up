@@ -8,6 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { SkipToContent } from "@/components/layout/SkipToContent";
 import { CookieConsent } from "@/components/CookieConsent";
+import { SignatureCursor } from "@/components/ui/SignatureCursor";
 import { getContactInfo } from "@/lib/queries/contact";
 import {
   getFooter,
@@ -69,11 +70,14 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           {children}
         </main>
         <Footer footer={footer} contact={contact} siteSettings={siteSettings} />
-        {siteSettings.showWhatsappButton ? <WhatsAppButton whatsapp={contact.whatsapp} /> : null}
+        {siteSettings.showWhatsappButton ? (
+          <WhatsAppButton whatsapp={contact.whatsapp} message={contact.whatsappMessage} />
+        ) : null}
         {siteSettings.showCookieBanner ? (
           <CookieConsent analyticsEnabled={siteSettings.analyticsEnabled} />
         ) : null}
         {preview ? <VisualEditing /> : null}
+        <SignatureCursor />
       </body>
     </html>
   );

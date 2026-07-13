@@ -56,18 +56,26 @@ export const demoFooter: FooterView = {
   copyrightText: "© Alexandra Make Up. Toate drepturile rezervate.",
 };
 
+const STUDIO_ADDRESS = "Regina Maria nr. 7, Spațiu Comercial, Râmnicu Vâlcea, Vâlcea";
+
 export const demoContactInfo: ContactInfoView = {
   businessName: "Alexandra Make Up Studio",
   city: "Râmnicu Vâlcea",
-  phone: "+40 7XX XXX XXX",
-  whatsapp: "407xxxxxxxx",
-  email: "contact@alexandramakeup.ro",
-  instagramHandle: "@alexandramakeup",
-  instagramUrl: "https://www.instagram.com/alexandramakeup",
-  address: "Râmnicu Vâlcea (adresă de completat)",
-  googleMapsUrl: "https://maps.google.com/?q=R%C3%A2mnicu+V%C3%A2lcea",
+  phone: "0771 673 761",
+  whatsapp: "0771 673 761",
+  whatsappMessage: "Bună, Alexandra! Am văzut site-ul și doresc informații despre o programare.",
+  // Email, Instagram, Facebook și TikTok nu sunt inventate — rămân necompletate până la introducerea datelor reale în Sanity.
+  email: undefined,
+  instagramHandle: undefined,
+  instagramUrl: undefined,
+  facebookUrl: undefined,
+  tiktokUrl: undefined,
+  address: STUDIO_ADDRESS,
+  county: "Vâlcea",
+  googleMapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(STUDIO_ADDRESS)}`,
+  locationImage: img("studio-1.svg", "Interior studio Alexandra Make Up"),
   scheduleNote: "Doar pe bază de programare",
-  isPlaceholder: true,
+  isPlaceholder: false,
 };
 
 export const demoSeoDefaults: SeoDefaultsView = {
@@ -430,8 +438,7 @@ export const demoFaqs: FaqView[] = [
 
 export const demoAboutPage: AboutPageView = {
   pageTitle: "Despre Alexandra",
-  intro:
-    "Machiajul este, pentru mine, o formă de atenție — la ten, la trăsături, la personalitate și la momentul pe care îl trăiești.",
+  intro: "Nu transform chipuri.\nPun în lumină ceea ce există deja.",
   values: [
     {
       title: "Atenție la detalii",
@@ -513,27 +520,54 @@ export const demoLegalPages: LegalPageView[] = [
 ];
 
 export const demoHomepage: HomepageView = {
-  heroTitle: "Frumusețea ta, pusă în valoare cu precizie.",
-  heroSubtitle:
-    "Machiaj profesional și cursuri de make-up într-un studio dedicat eleganței, tehnicii și încrederii în sine.",
+  showManifest: true,
+  showFace: true,
+  showBridal: true,
+  showOccasion: true,
+  showBeforeAfter: true,
+  showBeautyMotion: true,
+  showAcademy: true,
+  showPortfolio: true,
+  showArtist: true,
+  showFinalCta: true,
+  showLocation: true,
+  heroTitle: "MAKE-UP\nIS THE\nATTITUDE.",
+  heroSubtitle: "Studio & Academy · Râmnicu Vâlcea",
   heroImage: img("hero-portrait.svg", "Machiaj editorial, studio Alexandra Make Up"),
-  heroPrimaryCta: { label: "Programează un machiaj", href: "/programare", style: "primary" },
-  heroSecondaryCta: { label: "Descoperă cursurile", href: "/cursuri", style: "secondary" },
-  introTitle: "O poveste despre atenție la detalii",
+  heroVideoEnabled: true,
+  heroTextPosition: "bottom",
+  heroOverlay: "medium",
+  heroEditionCode: "AM / 01",
+  heroMicrotext: "Beauty, technique, presence.",
+  heroPrimaryCta: { label: "Rezervă experiența", href: "/programare", style: "primary" },
+  heroSecondaryCta: { label: "Descoperă Academy", href: "/cursuri", style: "secondary" },
+  introTitle: "Nu acoperim.\nNu schimbăm.\nDefinim.",
   introText:
-    "Alexandra Make Up este un studio dedicat femeilor care își doresc un machiaj impecabil, adaptat propriei fizionomii — fie pentru o zi importantă, fie pentru a învăța, pas cu pas, propria rutină.",
+    "Machiaj și tehnică gândite pentru trăsăturile tale reale — nu pentru un tipar de Instagram.",
   introImage: img("about-portrait.svg", "Alexandra, fondatoarea studioului"),
   servicesTitle: "Servicii de machiaj",
   servicesIntro: "Machiaj profesional pentru ocaziile care contează cu adevărat.",
-  editorialTitle: "Experiența din studio",
+  editorialTitle: "NOT A MASK.\nA SIGNATURE.",
   editorialText: paragraphsToBlocks([
     "Studioul Alexandra Make Up este gândit ca un spațiu liniștit, luminos și primitor, unde fiecare programare începe cu o discuție scurtă, nu direct cu machiajul.",
     "Fiecare produs este ales cu grijă, iar fiecare tehnică este adaptată tenului și trăsăturilor tale — pentru un rezultat care arată impecabil, dar simți că ești tot tu.",
   ]),
-  editorialImage: img("editorial-story.svg", "Atmosfera din studioul Alexandra Make Up"),
+  editorialImage: img("editorial-story.svg", "Machiaj editorial, detaliu close-up"),
+  bridalSceneTitle: "BRIDAL, REIMAGINED",
+  bridalSceneTagline: "Soft in daylight. Unforgettable after dark.",
+  occasionSceneTitle: "YOUR MOMENT. AMPLIFIED.",
+  occasionSceneTagline: "Your face. Your moment. Turned all the way up.",
+  detailGallery: [
+    img("detail-eyes.svg", "Detaliu machiaj de ochi"),
+    img("detail-lips.svg", "Detaliu machiaj de buze"),
+    img("detail-brushes.svg", "Detaliu pensule profesionale de machiaj"),
+  ],
   coursesTitle: "Cursuri de make-up",
-  coursesIntro: "De la automachiaj, la perfecționare — grupe restrânse, atenție reală.",
+  coursesIntro: "Learn the technique. Develop the eye. Build your signature.",
+  academySelectedCourses: [],
   galleryTitle: "Din portofoliu",
+  gallerySubtitle: "O selecție de machiaje reale, din studio.",
+  portfolioSelectedItems: [],
   processTitle: "Cum decurge o programare",
   processSteps: [
     {
@@ -547,8 +581,8 @@ export const demoHomepage: HomepageView = {
     { title: "Te bucuri de machiajul tău", description: "Vii în studio și te lași pe mâini bune." },
   ],
   instagramTitle: "Urmărește-mă pe Instagram",
-  finalCtaTitle: "Hai să pregătim machiajul perfect pentru tine.",
-  finalCtaText: "Rezervă o programare sau întreabă-ne orice, fără obligații.",
+  finalCtaTitle: "READY TO BE\nUNFORGETTABLE?",
+  finalCtaText: "Alexandra Make Up · Regina Maria nr. 7 · Râmnicu Vâlcea",
   beforeAfterTitle: "Înainte și după",
   beforeAfterIntro: "Transformări reale, gândite pentru fiecare tip de eveniment.",
   beforeAfterPairs: [

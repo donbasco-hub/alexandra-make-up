@@ -13,6 +13,14 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  {
+    // Sanity Studio components are a separate SPA, not Next.js pages/app routes —
+    // plain <a> tags there intentionally trigger full navigation, not next/link.
+    files: ["sanity/**/*.{ts,tsx}"],
+    rules: {
+      "@next/next/no-html-link-for-pages": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;

@@ -44,11 +44,20 @@ export interface Service {
   featured?: boolean;
   active?: boolean;
   mainImage: Figure;
+  secondaryImage?: Figure;
+  video?: { asset?: { url?: string } };
+  beforeImage?: Figure;
+  afterImage?: Figure;
   gallery?: Figure[];
   seo?: Seo;
 }
 
-export type CourseStatus = "disponibil" | "grupa_completa" | "in_pregatire" | "indisponibil";
+export type CourseStatus =
+  | "disponibil"
+  | "locuri_limitate"
+  | "grupa_completa"
+  | "in_pregatire"
+  | "indisponibil";
 
 export interface CourseModule {
   title: string;
@@ -83,6 +92,7 @@ export interface Course {
   active?: boolean;
   testimonial?: Testimonial;
   mainImage: Figure;
+  video?: { asset?: { url?: string } };
   gallery?: Figure[];
   seo?: Seo;
 }
@@ -108,6 +118,7 @@ export interface PortfolioItem {
   featured?: boolean;
   active?: boolean;
   mainImage: Figure;
+  video?: { asset?: { url?: string } };
   additionalImages?: Figure[];
 }
 
@@ -148,15 +159,34 @@ export interface ProcessStep {
 
 export interface BeforeAfterPair {
   label?: string;
+  description?: string;
   before: Figure;
   after: Figure;
 }
 
 export interface Homepage {
+  showManifest?: boolean;
+  showFace?: boolean;
+  showBridal?: boolean;
+  showOccasion?: boolean;
+  showBeforeAfter?: boolean;
+  showBeautyMotion?: boolean;
+  showAcademy?: boolean;
+  showPortfolio?: boolean;
+  showArtist?: boolean;
+  showFinalCta?: boolean;
+  showLocation?: boolean;
   heroTitle: string;
   heroSubtitle?: string;
   heroImage?: Figure;
+  heroImageMobile?: Figure;
   heroVideo?: { asset?: { url?: string } };
+  heroVideoMobile?: { asset?: { url?: string } };
+  heroVideoEnabled?: boolean;
+  heroTextPosition?: "bottom" | "center";
+  heroOverlay?: "light" | "medium" | "dark";
+  heroEditionCode?: string;
+  heroMicrotext?: string;
   heroPrimaryCta?: CtaButton;
   heroSecondaryCta?: CtaButton;
   introTitle?: string;
@@ -167,14 +197,26 @@ export interface Homepage {
   editorialTitle?: string;
   editorialText?: PortableTextBlock[];
   editorialImage?: Figure;
+  bridalSceneTitle?: string;
+  bridalSceneTagline?: string;
+  occasionSceneTitle?: string;
+  occasionSceneTagline?: string;
+  detailGallery?: Figure[];
   coursesTitle?: string;
   coursesIntro?: string;
+  academyVideo?: { asset?: { url?: string } };
+  academyImage?: Figure;
+  academySelectedCourses?: Course[];
   galleryTitle?: string;
+  gallerySubtitle?: string;
+  portfolioSelectedItems?: PortfolioItem[];
   processTitle?: string;
   processSteps?: ProcessStep[];
   instagramTitle?: string;
   finalCtaTitle?: string;
   finalCtaText?: string;
+  finalCtaImage?: Figure;
+  finalCtaVideo?: { asset?: { url?: string } };
   beforeAfterTitle?: string;
   beforeAfterIntro?: string;
   beforeAfterPairs?: BeforeAfterPair[];
@@ -193,6 +235,9 @@ export interface AboutPage {
   values?: AboutValue[];
   studioDescription?: PortableTextBlock[];
   portrait?: Figure;
+  portraitSecondary?: Figure;
+  signatureImage?: Figure;
+  behindTheScenesVideo?: { asset?: { url?: string } };
   studioGallery?: Figure[];
   seo?: Seo;
 }
@@ -202,13 +247,18 @@ export interface ContactInfo {
   city: string;
   phone: string;
   whatsapp: string;
-  email: string;
+  whatsappMessage?: string;
+  email?: string;
   instagramHandle?: string;
   instagramUrl?: string;
+  facebookUrl?: string;
+  tiktokUrl?: string;
   address: string;
+  county?: string;
   googleMapsUrl?: string;
   mapLatitude?: number;
   mapLongitude?: number;
+  locationImage?: Figure;
   scheduleNote?: string;
 }
 

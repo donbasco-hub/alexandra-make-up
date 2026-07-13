@@ -68,14 +68,16 @@ export default async function ContactPage() {
                   </a>
                 </dd>
               </div>
-              <div>
-                <dt className="text-taupe-dark text-xs tracking-wide uppercase">Email</dt>
-                <dd className="mt-1">
-                  <a href={`mailto:${contact.email}`} className="text-espresso hover:underline">
-                    {contact.email}
-                  </a>
-                </dd>
-              </div>
+              {contact.email ? (
+                <div>
+                  <dt className="text-taupe-dark text-xs tracking-wide uppercase">Email</dt>
+                  <dd className="mt-1">
+                    <a href={`mailto:${contact.email}`} className="text-espresso hover:underline">
+                      {contact.email}
+                    </a>
+                  </dd>
+                </div>
+              ) : null}
               <div>
                 <dt className="text-taupe-dark text-xs tracking-wide uppercase">Program</dt>
                 <dd className="text-espresso mt-1">{contact.scheduleNote}</dd>
@@ -84,7 +86,7 @@ export default async function ContactPage() {
 
             <div className="mt-9 flex flex-wrap gap-4">
               <ButtonLink
-                href={whatsappHref(contact.whatsapp, "Bună! Aș dori mai multe detalii.")}
+                href={whatsappHref(contact.whatsapp, contact.whatsappMessage)}
                 external
               >
                 Scrie pe WhatsApp
@@ -100,7 +102,12 @@ export default async function ContactPage() {
             </div>
           </div>
 
-          <MapEmbed address={contact.address} googleMapsUrl={contact.googleMapsUrl} />
+          <MapEmbed
+            address={contact.address}
+            googleMapsUrl={contact.googleMapsUrl}
+            phone={contact.phone}
+            fallbackImage={contact.locationImage}
+          />
         </Container>
       </section>
     </>

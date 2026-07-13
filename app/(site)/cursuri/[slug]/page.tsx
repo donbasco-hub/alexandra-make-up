@@ -59,7 +59,10 @@ export default async function CourseDetailPage({ params }: PageParams) {
   const course = await getCourseBySlug(slug);
   if (!course) notFound();
 
-  const isBookable = course.status === "disponibil" || course.status === "grupa_completa";
+  const isBookable =
+    course.status === "disponibil" ||
+    course.status === "locuri_limitate" ||
+    course.status === "grupa_completa";
 
   return (
     <>
