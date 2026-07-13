@@ -84,3 +84,56 @@ de fiecare captură); nu a fost nevoie de nicio modificare de cod în site.
 Mediul de lucru blochează la nivel de rețea orice host de stock photo/video (vezi
 `DEMO-MEDIA-SOURCES.md`). Toate imaginile rămân artă vectorială generativă — nu fotografii reale
 — până la încărcarea de conținut real în Sanity.
+
+---
+
+## Runda 2 — restructurare pe scene + audit repetat
+
+Audit repetat cu Playwright la aceleași 4 breakpoints, pe rute suplimentare
+(`/`, `/contact`, `/servicii`, `/cursuri`, `/portofoliu`, `/despre`), full-page + capturi
+punctuale pe fiecare scenă a homepage-ului.
+
+### 7. Homepage restructurat pe 10 scene cinematice
+
+Hero („The Reveal”, cu cod de ediție și microtext), Manifest, „The Face” (close-up full-bleed cu
+text suprapus — scenă nouă), Bridal („BRIDAL, REIMAGINED”), Occasion („YOUR MOMENT. AMPLIFIED.”),
+Înainte/După, Beauty Motion (bandă de detalii cu scroll-scrub), Academy (sintaxă de curs
+numerotată, cu status/durată/nivel), Portofoliu (film strip orizontal cu lightbox), Alexandra
+(portret artist), CTA final („READY TO BE UNFORGETTABLE?”), Locație. Copy nou pe fiecare scenă,
+în română cu accente în engleză, conform direcției cerute — toate textele rămân editabile din
+Sanity (`homepage.*`, nu hardcodate în componente).
+
+### 8. Bug real găsit și reparat: overflow orizontal pe mobil (critic)
+
+**Constatare:** după rescrierea copy-ului homepage cu titluri pe mai multe linii
+(`whitespace-pre-line`), titlul final „READY TO BE\nUNFORGETTABLE?” producea un overflow
+orizontal real de 68px la 390px lățime (`scrollWidth: 458` vs `clientWidth: 390`) — cuvântul
+„UNFORGETTABLE?” nu avea niciun punct de rupere posibil la dimensiunea mare de font.
+
+**Diagnostic:** ancheta inițială a suspectat benzile orizontale noi (Beauty Motion, Portofoliu),
+dar testarea izolată (ascunderea pe rând a fiecărei secțiuni) a identificat exact secțiunea
+`CtaStatement` ca sursă reală — benzile orizontale erau deja corect izolate prin
+`overflow-hidden`/`overflow-x-auto` și nu contribuiau la overflow-ul paginii.
+
+**Remediere:** adăugat `break-words` pe toate titlurile homepage cu `whitespace-pre-line`
+(Hero, Manifest, „The Face”, Alexandra, CTA final), ca plasă de siguranță pentru orice cuvânt
+lung la dimensiuni mari de font. Verificat: overflow-ul a dispărut complet, la toate cele 4
+breakpoints.
+
+### 9. Elemente de identitate suplimentare adăugate
+
+Pe lângă Look Index, Before/After și Signature Mark (runda 1), s-au adăugat:
+- **Beauty Film Scrub** — banda „Beauty Motion” se deplasează discret (±4/8%) cu progresul de
+  scroll (Framer Motion `useScroll`/`useTransform`), fără scroll hijacking; dezactivat complet la
+  `prefers-reduced-motion`.
+- **Signature Cursor** — un cerc mic cu etichetă („VIEW” pe portofoliu, „DRAG” pe sliderul
+  Before/After, „PLAY” pe video hero dacă există), activ doar pe desktop cu mouse fin
+  (`hover: hover) and (pointer: fine)`), dezactivat la touch și reduced-motion, pur decorativ
+  (`pointer-events-none`, `aria-hidden`), nu interferează cu tastatura sau click-urile.
+
+### Verificare finală (runda 2)
+
+- Niciun overflow orizontal la niciunul dintre cele 4 breakpoints, pe nicio rută verificată.
+- `npm run lint`, `npm run typecheck`, `npm run build` — toate fără erori.
+- Reverificat: mediul de rețea tot blochează stock photo/video (vezi actualizarea din
+  `DEMO-MEDIA-SOURCES.md`).

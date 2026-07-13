@@ -132,6 +132,45 @@ function architecturalMotif(w, h, p) {
   return viewport({ xFrac: 0.08, yFrac: 0.22, wFrac: 0.84, hFrac: 0.5, viewBox: "0 0 100 60", inner }, w, h);
 }
 
+function eyeMotif(w, h, p) {
+  const inner = `
+    <path d="M4 32 C24 6 76 6 96 32 C76 52 24 52 4 32 Z" fill="${p.silhouette}" fill-opacity="0.16" stroke="${p.line}" stroke-width="1.6" />
+    <circle cx="50" cy="32" r="13" fill="${p.accent}" opacity="0.8" />
+    <circle cx="50" cy="32" r="5" fill="${p.bg}" opacity="0.9" />
+    ${[0, 1, 2, 3, 4]
+      .map((i) => {
+        const x = 18 + i * 16;
+        return `<path d="M${x} 8 C${x - 2} 0 ${x + 6} -2 ${x + 8} 4" stroke="${p.line}" stroke-width="1.6" fill="none" opacity="0.75" />`;
+      })
+      .join("")}
+  `;
+  return viewport({ xFrac: 0.14, yFrac: 0.32, wFrac: 0.72, hFrac: 0.36, viewBox: "0 0 100 55", inner }, w, h);
+}
+
+function lipsMotif(w, h, p) {
+  const inner = `
+    <path d="M6 26 C22 8 40 6 50 14 C60 6 78 8 94 26 C78 22 62 34 50 34 C38 34 22 22 6 26 Z" fill="${p.silhouette}" fill-opacity="0.85" />
+    <path d="M6 26 C24 40 40 46 50 46 C60 46 76 40 94 26 C80 46 64 56 50 56 C36 56 20 46 6 26 Z" fill="${p.accent}" fill-opacity="0.9" />
+    <path d="M50 14 C50 20 50 28 50 34" stroke="${p.bg}" stroke-width="1.2" opacity="0.5" />
+  `;
+  return viewport({ xFrac: 0.16, yFrac: 0.34, wFrac: 0.68, hFrac: 0.36, viewBox: "0 0 100 60", inner }, w, h);
+}
+
+function brushesMotif(w, h, p) {
+  const brushes = [0, 1, 2, 3, 4].map((i) => {
+    const x = 10 + i * 18;
+    const tilt = (i - 2) * 4;
+    const bristleColor = i % 2 === 0 ? p.accent : p.silhouette;
+    return `
+      <g transform="rotate(${tilt} ${x} 50)">
+        <rect x="${x - 3}" y="40" width="6" height="55" rx="3" fill="${p.line}" opacity="0.55" />
+        <path d="M${x - 5} 40 C${x - 6} 22 ${x + 6} 22 ${x + 5} 40 Z" fill="${bristleColor}" opacity="0.85" />
+      </g>
+    `;
+  });
+  return viewport({ xFrac: 0.18, yFrac: 0.08, wFrac: 0.64, hFrac: 0.84, viewBox: "0 0 100 100", inner: brushes.join("") }, w, h);
+}
+
 function baseSvg({ w = 1000, h = 1250, palette, seed = 1, motif = "profile", label }) {
   const p = PALETTES[palette];
   let motifMarkup = "";
@@ -142,6 +181,9 @@ function baseSvg({ w = 1000, h = 1250, palette, seed = 1, motif = "profile", lab
   else if (motif === "brush") motifMarkup = brushMotif(w, h, p);
   else if (motif === "botanical") motifMarkup = botanicalMotif(w, h, p);
   else if (motif === "architectural") motifMarkup = architecturalMotif(w, h, p);
+  else if (motif === "eye") motifMarkup = eyeMotif(w, h, p);
+  else if (motif === "lips") motifMarkup = lipsMotif(w, h, p);
+  else if (motif === "brushes") motifMarkup = brushesMotif(w, h, p);
 
   const labelMarkup = label
     ? `<text x="32" y="${h - 30}" font-family="ui-sans-serif, system-ui" font-size="${Math.max(13, w * 0.014).toFixed(0)}" letter-spacing="3" fill="${p.line}" opacity="0.85">${label}</text>`
@@ -174,11 +216,14 @@ const IMAGES = [
   { file: "about-portrait.svg", palette: "ivoryChampagne", motif: "profile", seed: 51, w: 1200, h: 1500 },
   { file: "studio-1.svg", palette: "pearlNude", motif: "architectural", seed: 61 },
   { file: "studio-2.svg", palette: "ivoryChampagne", motif: "architectural", seed: 62 },
-  { file: "editorial-story.svg", palette: "darkEspresso", motif: "brush", seed: 71 },
+  { file: "editorial-story.svg", palette: "darkEspresso", motif: "profileVivid", seed: 71, w: 1600, h: 1000 },
   { file: "before-1.svg", palette: "pearlNude", motif: "profileMuted", seed: 81 },
   { file: "after-1.svg", palette: "glam", motif: "profileVivid", seed: 82 },
   { file: "generic-editorial.svg", palette: "ivoryChampagne", motif: "brush", seed: 91 },
   { file: "og-default.svg", palette: "darkRose", motif: "profileVivid", seed: 101, w: 1200, h: 630 },
+  { file: "detail-eyes.svg", palette: "glam", motif: "eye", seed: 111, w: 900, h: 1200 },
+  { file: "detail-lips.svg", palette: "darkRose", motif: "lips", seed: 112, w: 900, h: 1200 },
+  { file: "detail-brushes.svg", palette: "darkEspresso", motif: "brushes", seed: 113, w: 900, h: 1200 },
 ];
 
 fs.mkdirSync(OUT_DIR, { recursive: true });

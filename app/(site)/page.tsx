@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 
 import { HeroCinematic } from "@/components/homepage/HeroCinematic";
 import { Manifesto } from "@/components/homepage/Manifesto";
+import { FaceScene } from "@/components/homepage/FaceScene";
 import { EditorialSplit } from "@/components/homepage/EditorialSplit";
 import { BeforeAfterEditorial } from "@/components/homepage/BeforeAfterEditorial";
+import { BeautyMotionStrip } from "@/components/homepage/BeautyMotionStrip";
 import { AcademyEditorial } from "@/components/homepage/AcademyEditorial";
 import { PortfolioEditorial } from "@/components/homepage/PortfolioEditorial";
 import { ArtistSection } from "@/components/homepage/ArtistSection";
@@ -48,11 +50,14 @@ export default async function HomePage() {
     <div className={fontDisplay.variable}>
       <HeroCinematic homepage={homepage} />
       <Manifesto homepage={homepage} />
+      <FaceScene homepage={homepage} />
 
       {bridal ? (
         <EditorialSplit
           eyebrow="Bridal"
-          title={bridal.name}
+          title={homepage.bridalSceneTitle ?? "BRIDAL, REIMAGINED"}
+          tagline={homepage.bridalSceneTagline}
+          subtitle={bridal.name}
           description={bridal.shortDescription}
           meta={`${formatPrice(bridal.price, bridal.currency, bridal.pricePrefix)} · ${bridal.duration}`}
           image={bridal.mainImage}
@@ -65,7 +70,9 @@ export default async function HomePage() {
       {occasion ? (
         <EditorialSplit
           eyebrow="Occasion"
-          title={occasion.name}
+          title={homepage.occasionSceneTitle ?? "YOUR MOMENT. AMPLIFIED."}
+          tagline={homepage.occasionSceneTagline}
+          subtitle={occasion.name}
           description={occasion.shortDescription}
           meta={`${formatPrice(occasion.price, occasion.currency, occasion.pricePrefix)} · ${occasion.duration}`}
           image={occasion.mainImage}
@@ -77,7 +84,8 @@ export default async function HomePage() {
       ) : null}
 
       <BeforeAfterEditorial homepage={homepage} />
-      <AcademyEditorial title={homepage.coursesTitle} courses={courses.slice(0, 3)} />
+      <BeautyMotionStrip homepage={homepage} />
+      <AcademyEditorial title={homepage.coursesTitle} tagline={homepage.coursesIntro} courses={courses.slice(0, 3)} />
       <PortfolioEditorial title={homepage.galleryTitle} items={portfolioItems} />
       <ArtistSection about={about} />
       <CtaStatement homepage={homepage} />

@@ -2,11 +2,20 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { ArrowLink } from "@/components/ui/ArrowLink";
+import { StatusBadge } from "@/components/ui/StatusBadge";
 import { Reveal } from "@/components/motion/Reveal";
 import { formatPrice } from "@/lib/utils";
 import type { CourseView } from "@/types/content";
 
-export function AcademyEditorial({ title, courses }: { title: string; courses: CourseView[] }) {
+export function AcademyEditorial({
+  title,
+  tagline,
+  courses,
+}: {
+  title: string;
+  tagline?: string;
+  courses: CourseView[];
+}) {
   const featured = courses[0];
 
   return (
@@ -31,22 +40,36 @@ export function AcademyEditorial({ title, courses }: { title: string; courses: C
           <Reveal delay={0.06}>
             <h2 className="text-display-2 text-bone max-w-md text-balance">{title}</h2>
           </Reveal>
+          {tagline ? (
+            <Reveal delay={0.1}>
+              <p className="text-bone-dim mt-5 max-w-sm text-sm leading-relaxed italic">
+                {tagline}
+              </p>
+            </Reveal>
+          ) : null}
 
           <ul className="border-ink-soft mt-11 divide-y divide-solid">
             {courses.map((course, i) => (
-              <Reveal key={course.id} delay={0.12 + i * 0.06}>
+              <Reveal key={course.id} delay={0.14 + i * 0.06}>
                 <li>
                   <Link
                     href={`/cursuri/${course.slug}`}
-                    className="group border-ink-soft flex items-baseline gap-4 border-t py-5 first:border-t-0"
+                    className="group border-ink-soft flex flex-col gap-3 border-t py-5 first:border-t-0 sm:flex-row sm:items-baseline sm:gap-4"
                   >
                     <span className="text-rose-light/70 shrink-0 font-serif text-sm tabular-nums">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="text-bone group-hover:text-rose-light font-serif text-lg transition-colors sm:text-xl">
-                      {course.title}
-                    </span>
-                    <span className="text-bone-dim ml-auto shrink-0 text-sm">
+                    <div className="min-w-0">
+                      <span className="text-bone group-hover:text-rose-light block font-serif text-lg transition-colors sm:text-xl">
+                        {course.title}
+                      </span>
+                      <span className="text-bone-dim mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs tracking-wide uppercase">
+                        <span>{course.duration}</span>
+                        {course.level ? <span>{course.level}</span> : null}
+                        <StatusBadge status={course.status} tone="dark" />
+                      </span>
+                    </div>
+                    <span className="text-bone-dim shrink-0 text-sm sm:ml-auto">
                       {formatPrice(course.price, course.currency)}
                     </span>
                   </Link>

@@ -11,7 +11,7 @@ export function Manifesto({ homepage }: { homepage: HomepageView }) {
           <p className="eyebrow-label text-rose-light mb-8">Manifest</p>
         </Reveal>
         <Reveal delay={0.08}>
-          <p className="text-display-2 text-bone ml-auto max-w-3xl text-balance md:text-right">
+          <p className="text-display-2 text-bone ml-auto max-w-3xl text-balance whitespace-pre-line break-words md:text-right">
             {homepage.introTitle}
           </p>
         </Reveal>

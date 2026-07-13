@@ -8,6 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { SkipToContent } from "@/components/layout/SkipToContent";
 import { CookieConsent } from "@/components/CookieConsent";
+import { SignatureCursor } from "@/components/ui/SignatureCursor";
 import { getContactInfo } from "@/lib/queries/contact";
 import {
   getFooter,
@@ -74,6 +75,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           <CookieConsent analyticsEnabled={siteSettings.analyticsEnabled} />
         ) : null}
         {preview ? <VisualEditing /> : null}
+        <SignatureCursor />
       </body>
     </html>
   );

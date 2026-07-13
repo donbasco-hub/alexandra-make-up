@@ -207,3 +207,9 @@
     scroll-behavior: auto !important;
   }
 }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-cursor] {
+    cursor: none;
+  }
+}

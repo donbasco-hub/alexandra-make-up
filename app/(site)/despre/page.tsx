@@ -45,7 +45,9 @@ export default async function DesprePage() {
               {about.pageTitle}
             </h1>
             {about.intro ? (
-              <p className="text-espresso-soft/85 mt-5 leading-relaxed">{about.intro}</p>
+              <p className="text-espresso-soft/85 mt-5 leading-relaxed whitespace-pre-line">
+                {about.intro}
+              </p>
             ) : null}
           </Reveal>
         </Container>

@@ -28,7 +28,7 @@ export function ArtistSection({ about }: { about: AboutPageView }) {
             </p>
           </Reveal>
           <Reveal delay={0.08}>
-            <p className="text-display-3 text-espresso max-w-lg text-balance italic">
+            <p className="text-display-3 text-espresso max-w-lg text-balance whitespace-pre-line break-words italic">
               {about.intro}
             </p>
           </Reveal>

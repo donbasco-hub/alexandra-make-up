@@ -157,6 +157,8 @@ export interface Homepage {
   heroSubtitle?: string;
   heroImage?: Figure;
   heroVideo?: { asset?: { url?: string } };
+  heroEditionCode?: string;
+  heroMicrotext?: string;
   heroPrimaryCta?: CtaButton;
   heroSecondaryCta?: CtaButton;
   introTitle?: string;
@@ -167,6 +169,11 @@ export interface Homepage {
   editorialTitle?: string;
   editorialText?: PortableTextBlock[];
   editorialImage?: Figure;
+  bridalSceneTitle?: string;
+  bridalSceneTagline?: string;
+  occasionSceneTitle?: string;
+  occasionSceneTagline?: string;
+  detailGallery?: Figure[];
   coursesTitle?: string;
   coursesIntro?: string;
   galleryTitle?: string;

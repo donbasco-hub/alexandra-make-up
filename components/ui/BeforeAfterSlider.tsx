@@ -66,6 +66,7 @@ export function BeforeAfterSlider({
         max={100}
         value={value}
         onChange={(event) => setValue(Number(event.target.value))}
+        data-cursor="DRAG"
         className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
       />
     </div>

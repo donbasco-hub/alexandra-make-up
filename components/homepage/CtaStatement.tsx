@@ -11,7 +11,7 @@ export function CtaStatement({ homepage }: { homepage: HomepageView }) {
           <p className="eyebrow-label text-rose-light mb-8">Programare</p>
         </Reveal>
         <Reveal delay={0.08}>
-          <h2 className="text-display-1 text-bone mx-auto max-w-4xl text-balance">
+          <h2 className="text-display-1 text-bone mx-auto max-w-4xl text-balance whitespace-pre-line break-words">
             {homepage.finalCtaTitle}
           </h2>
         </Reveal>

@@ -8,6 +8,8 @@ import type { DisplayImage } from "@/types/content";
 interface EditorialSplitProps {
   eyebrow: string;
   title: string;
+  tagline?: string;
+  subtitle?: string;
   description?: string;
   meta?: string;
   image: DisplayImage;
@@ -20,6 +22,8 @@ interface EditorialSplitProps {
 export function EditorialSplit({
   eyebrow,
   title,
+  tagline,
+  subtitle,
   description,
   meta,
   image,
@@ -73,6 +77,30 @@ export function EditorialSplit({
                 {title}
               </h2>
             </Reveal>
+            {tagline ? (
+              <Reveal delay={0.11}>
+                <p
+                  className={cn(
+                    "mt-3 text-base italic",
+                    dark ? "text-bone-dim" : "text-espresso-soft",
+                  )}
+                >
+                  {tagline}
+                </p>
+              </Reveal>
+            ) : null}
+            {subtitle ? (
+              <Reveal delay={0.12}>
+                <p
+                  className={cn(
+                    "eyebrow-label mt-6",
+                    dark ? "text-bone-dim" : "text-taupe-dark",
+                  )}
+                >
+                  {subtitle}
+                </p>
+              </Reveal>
+            ) : null}
             {description ? (
               <Reveal delay={0.14}>
                 <p
